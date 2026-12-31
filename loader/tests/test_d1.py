@@ -20,7 +20,7 @@ def test_verify_name_refuses_any_other_database():
 
     def handler(request):
         sent.append(request.method)
-        return httpx.Response(200, json={"success": True, "result": {"name": "mindwell"}})
+        return httpx.Response(200, json={"success": True, "result": {"name": "another-app"}})
 
     with pytest.raises(SystemExit):
         make(handler).verify_name()

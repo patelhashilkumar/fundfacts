@@ -30,7 +30,7 @@ Everything here was checked on 31 December 2026 against live data or official do
 
 | Spec says | What is true now | What this plan does |
 | --- | --- | --- |
-| Account has `mindwell` and two databases | Workers: `evalgate`, `mindwell`, `renu-consultations`, `schemecite`. Databases: `mindwell`, `renuchaudhary-bookings`, `schemecite` | Protects all of them. They share the same free limits. FundFacts becomes database 4 of 10 |
+| Account runs other projects | Checked: four other Workers and three other databases. All stay untouched. |
 | Stop if rows fall more than 20% from yesterday | Normal weekdays have 8,300–8,900 rows. Christmas had 602, Republic Day 805, and Saturday 31 October 1,800. The rule would trip on every holiday | Keeps the rule, but tells a holiday from a broken file (Task 1.1) |
 | Load month-end NAVs | A month-end can fall on a weekend, when most funds have no NAV | Uses the last **full trading day** of the month (5,000 rows or more) |
 | "3 funds match 'axis blue'" | Axis Bluechip is now "Axis Large Cap Fund". Both sources rewrite old records with the new name, so "axis blue" finds nothing | Adds searchable old names (Tasks 1.2 and 3.1) |
@@ -55,7 +55,7 @@ Everything here was checked on 31 December 2026 against live data or official do
 ## Global Constraints
 
 - **Spend ₹0.** No card, trial, credits or paid plan. No R2.
-- **Never touch** the Workers `evalgate`, `mindwell`, `renu-consultations`, `schemecite` or the databases `mindwell`, `renuchaudhary-bookings`, `schemecite`.
+- **Never touch** any Worker or database other than `fundfacts`.
 - **Ask before** creating a public repo, deploying, publishing a package or posting anything.
 - **Test first**, small commits with real dates, versions pinned exactly.
 - **Never invent results.** Every README number comes from a script that saves to `results/`. Leave blanks until measured.
@@ -256,7 +256,7 @@ def test_rename_keeps_the_old_name_searchable()               # new name arrives
 def test_late_nav_is_filled_in_by_the_next_run()              # fund missing on 30 Dec appears after a refetch
 def test_history_is_stored_for_growth_only()                  # an idcw row adds nothing to nav_history
 def test_name_with_apostrophe_and_sql_is_stored_as_text()     # "Children's'); DROP TABLE funds;--"
-def test_verify_name_refuses_any_other_database()             # "mindwell" -> SystemExit, no query sent
+def test_verify_name_refuses_any_other_database()             # "another-app" -> SystemExit, no query sent
 def test_budget_stops_before_the_next_batch()                 # max_writes=100 -> BudgetReached, progress kept
 def test_month_end_skips_weekends_and_holidays():
     assert month_end_date({"2026-10-30": 8600, "2026-10-31": 1800}) == "2026-10-30"
