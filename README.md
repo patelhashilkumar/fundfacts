@@ -77,15 +77,7 @@ npm run setup
 
 That installs everything, loads [33 real funds](sample) into a local database and starts the server. The loader's tests need [uv](https://docs.astral.sh/uv/): `uv run pytest`.
 
-```mermaid
-flowchart LR
-  A[mfnav.in] -->|twice a day| B[GitHub Actions]
-  B --> C{Checks}
-  C -->|pass| D[(D1 database)]
-  E[AI assistant] -->|POST /mcp| F[Worker with 5 tools]
-  F --> D
-  F -->|facts and an optional chart| E
-```
+<img src="docs/how.svg" alt="Prices go from mfnav.in through GitHub Actions and checks into a database. An assistant asks the Worker, which reads the database and answers with facts.">
 
 ## Where things are
 
