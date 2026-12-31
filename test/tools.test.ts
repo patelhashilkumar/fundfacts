@@ -38,7 +38,7 @@ describe("search_funds", () => {
 	it("lists every match and says to ask the user", async () => {
 		const { data, text } = await call("search_funds", { query: "axis large cap" });
 		expect(new Set(codes(data))).toEqual(new Set([120465, 112277, 120466]));
-		expect(text).toContain("3 funds match 'axis large cap'. If the user already said");
+		expect(text).toContain("3 funds match 'axis large cap'. Ask the user which one");
 		expect(text).toContain("120465");
 		expect(data.funds[0]).toMatchObject({ active: true });
 		expect(data).toMatchObject({ dataDate: LATEST });

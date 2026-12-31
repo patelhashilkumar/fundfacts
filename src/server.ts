@@ -366,7 +366,7 @@ export function createServer(): McpServer {
 		{
 			title: "Search funds",
 			description:
-				"Find Indian mutual funds by name and get their codes. Call this first whenever the user names a fund. Old names work too. Include the plan and option if the user gave them, such as 'axis large cap direct growth'.",
+				"Find Indian mutual funds by name and get their codes. Call this first whenever the user names a fund. Old names work too. If several match, ask the user which one.",
 			inputSchema: schemas.search,
 			outputSchema: schemas.searchOut,
 			annotations: readOnly,
