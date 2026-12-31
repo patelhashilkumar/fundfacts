@@ -1,5 +1,5 @@
 import type { Db } from "./queries.ts";
-import { isQuotaError, lastLoad, latestFullDay } from "./queries.ts";
+import { isQuotaError, lastLoad, latestFullDay, Reader } from "./queries.ts";
 
 const STALE_AFTER_DAYS = 5;
 const DAY_MS = 86_400_000;
@@ -13,8 +13,9 @@ export type Health = {
 
 export async function health(db: Db, now: Date): Promise<Health> {
 	try {
-		const latestNavDate = await latestFullDay(db);
-		const loadedAt = await lastLoad(db);
+		const reader = new Reader(db);
+		const latestNavDate = await latestFullDay(reader);
+		const loadedAt = (await lastLoad(reader))?.finishedAt ?? null;
 		if (latestNavDate === null) {
 			return { status: "empty", latestNavDate, ageDays: null, lastLoad: loadedAt };
 		}

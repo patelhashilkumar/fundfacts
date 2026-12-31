@@ -18,6 +18,24 @@ export default defineConfig({
 				rules: { "import/no-namespace": "off" },
 			},
 			{
+				// Fund codes read better as AMFI writes them, and tests inspect loose JSON.
+				files: ["test/**", "e2e/**", "scripts/**", "eval/**"],
+				rules: {
+					"unicorn/numeric-separators-style": "off",
+					"quality/no-unsafe-dictionary-type": "off",
+					"typescript/no-explicit-any": "off",
+					"typescript/no-unsafe-assignment": "off",
+					"typescript/no-unsafe-call": "off",
+					"typescript/no-unsafe-member-access": "off",
+					"typescript/no-unsafe-return": "off",
+					"typescript/no-unsafe-type-assertion": "off",
+					"typescript/no-unsafe-argument": "off",
+					"no-console": "off",
+					"no-await-in-loop": "off",
+					"no-unsafe-optional-chaining": "off",
+				},
+			},
+			{
 				// Workers Logs captures console output from the Worker.
 				files: ["src/**"],
 				rules: {

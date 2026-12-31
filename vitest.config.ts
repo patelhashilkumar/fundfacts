@@ -8,6 +8,7 @@ export default defineConfig({
 			config: true,
 			miniflare: {
 				bindings: {
+					IP_SALT: "test-salt",
 					TEST_MIGRATIONS: await readD1Migrations(path.join(import.meta.dirname, "migrations")),
 				},
 			},
