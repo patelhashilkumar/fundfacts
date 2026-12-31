@@ -1,0 +1,22 @@
+name: Daily NAV load
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 20 * * *" # 02:17 IST, after the source updates at about 01:00
+    - cron: "47 4 * * *" # 10:17 IST, catches late NAVs
+permissions:
+  contents: read
+concurrency:
+  group: d1-writes
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --locked --no-dev python -m loader.daily --max-writes 50000
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_LOADER_TOKEN: ${{ secrets.D1_LOADER_TOKEN }}
+          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}

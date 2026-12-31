@@ -1,7 +1,9 @@
 node_modules/
+dist/
 .cloudflare/
 .superpowers/
-dist/
+.wrangler/
+.dev.vars*
 .env*
 !.env.example
 .venv/
@@ -12,3 +14,4 @@ eval/cache/
 test-results/
 playwright-report/
 *.log
+.DS_Store

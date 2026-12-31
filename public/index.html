@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>FundFacts: Indian mutual fund facts for AI assistants</title>
+		<meta
+			name="description"
+			content="A free MCP server for Indian mutual fund NAVs and returns. Facts only, not investment advice."
+		/>
+		<style>
+			:root {
+				color-scheme: light dark;
+				--ink: #14251f;
+				--soft: #51635c;
+				--page: #f6f8f5;
+				--card: #fff;
+				--line: #d5ddd7;
+				--accent: #0b6b4f;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--ink: #e6efe9;
+					--soft: #a2b3aa;
+					--page: #0f1714;
+					--card: #17221d;
+					--line: #2b3a33;
+					--accent: #62c7a3;
+				}
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--page);
+				color: var(--ink);
+				font:
+					1rem/1.6 system-ui,
+					sans-serif;
+			}
+			main {
+				max-width: 42rem;
+				margin: 0 auto;
+				padding: 2.5rem 1.25rem;
+			}
+			h1 {
+				font-size: 2rem;
+				line-height: 1.15;
+				margin: 0 0 0.75rem;
+				letter-spacing: -0.02em;
+			}
+			h2 {
+				font-size: 1.1rem;
+				margin: 2.25rem 0 0.5rem;
+			}
+			p {
+				margin: 0 0 0.75rem;
+			}
+			.soft,
+			footer {
+				color: var(--soft);
+			}
+			.card {
+				background: var(--card);
+				border: 1px solid var(--line);
+				border-radius: 0.6rem;
+				padding: 1rem;
+			}
+			.nav {
+				font-size: 1.6rem;
+				font-weight: 650;
+				font-variant-numeric: tabular-nums;
+			}
+			code {
+				overflow-wrap: anywhere;
+			}
+			a {
+				color: var(--accent);
+			}
+			footer {
+				margin-top: 2.5rem;
+				border-top: 1px solid var(--line);
+				padding-top: 1rem;
+				font-size: 0.9rem;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Indian mutual fund facts, inside your AI assistant</h1>
+			<p>
+				FundFacts is a free MCP server that gives AI assistants daily fund prices (NAVs) to answer
+				from. No login.
+			</p>
+			<p id="status" class="card" role="status">Checking the latest data…</p>
+
+			<h2 id="example">Saved example</h2>
+			<div class="card">
+				<p class="soft">What is the NAV of Axis Large Cap Fund, Direct Plan, Growth?</p>
+				<p class="nav">₹74.48</p>
+				<p class="soft">NAV date: 30 December 2026. Past returns do not predict future returns.</p>
+			</div>
+
+			<h2>Add it to your assistant</h2>
+			<p>
+				The assistant tools are still being built. When they are ready, you will add this address as
+				a custom connector:
+			</p>
+			<p class="card"><code>https://fundfacts.your-people.workers.dev/mcp</code></p>
+
+			<footer>
+				<p>Facts only, not investment advice.</p>
+				<p>
+					<a href="https://mfnav.in">NAV data via mfnav.in</a>. NAVs are published by the
+					Association of Mutual Funds in India. FundFacts is not affiliated with either.
+				</p>
+			</footer>
+		</main>
+		<script>
+			const box = document.getElementById("status");
+			fetch("/health")
+				.then((r) => r.json())
+				.then((h) => {
+					if (!h.latestNavDate) {
+						box.textContent =
+							h.status === "quota"
+								? "Today's free data limit is used up. It resets at 00:00 UTC (05:30 IST)."
+								: "No data has been loaded yet.";
+						return;
+					}
+					const day = new Date(h.latestNavDate + "T00:00:00Z").toLocaleDateString("en-IN", {
+						day: "numeric",
+						month: "long",
+						year: "numeric",
+						timeZone: "UTC",
+					});
+					box.textContent =
+						"Latest NAV date: " +
+						day +
+						(h.status === "stale" ? ". The daily update is running late." : "");
+				})
+				.catch(() => {
+					box.textContent = "The data status is not available right now.";
+				});
+		</script>
+	</body>
+</html>

@@ -98,7 +98,7 @@ Everything here was checked on 31 December 2026 against live data or official do
 
 These are estimates. Task 1.3 measures the real numbers from D1's own `rows_written` and `rows_read`.
 
-**Day one is different.** Filling the search index makes the first load cost about 3 writes per fund (measured in local SQLite), so about 30,000. Run only the daily load that day and start the backfill the next day.
+**Day one is different.** Filling the search index makes the first load cost about 3 writes per fund (measured in local SQLite), plus history for five days. Replaying the first real load locally took 38,495 row changes when the newest day goes first, and 55,774 when the oldest goes first, so the loader starts with the newest. Run only the daily load that day and start the backfill the next day.
 
 ## Review Focus
 
