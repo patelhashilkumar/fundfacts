@@ -12,7 +12,10 @@
 		"typecheck": "cf workers types && vp check --no-fmt --no-lint",
 		"build:chart": "vp build --config vite.chart.config.ts",
 		"pretest": "npm run build:chart",
-		"test:chart": "playwright test chart"
+		"test:chart": "playwright test chart",
+		"db:local": "cf d1 migrations apply a715f70b-4db3-4dc8-bcb4-b77ed76cd361 --local && cf d1 migrations apply a715f70b-4db3-4dc8-bcb4-b77ed76cd361 --local --dir sample --table sample_migrations",
+		"setup": "npm install && npm run db:local && npm run dev",
+		"eval": "node eval/run.ts"
 	},
 	"dependencies": {
 		"@modelcontextprotocol/client": "2.6.0",

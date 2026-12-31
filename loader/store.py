@@ -109,7 +109,7 @@ def kind_from_name(name: str) -> tuple[str, str]:
 
 def fill_unknown_kinds(db) -> int:
     fixes = []
-    for fund in db.run("SELECT code, name, plan FROM funds WHERE option = 'unknown'").rows:
+    for fund in db.run("SELECT code, name, plan FROM funds WHERE option IN ('unknown', 'other')").rows:
         plan, option = kind_from_name(fund["name"])
         if option != "unknown":
             fixes.append([fund["code"], plan if fund["plan"] == "unknown" else fund["plan"], option])

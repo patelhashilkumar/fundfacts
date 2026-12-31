@@ -1,0 +1,17 @@
+{
+	"source": "Cloudflare GraphQL analytics, workersInvocationsAdaptive, 31 December 2026",
+	"unit": "microseconds of CPU per request; the free limit is 10000",
+	"before_schema_cache": {
+		"requests": 105,
+		"p50": 4114,
+		"p95_worst_minute": 8658,
+		"p99_worst_minute": 11818
+	},
+	"after_schema_cache": {
+		"requests": 88,
+		"p50": 3468,
+		"p95_worst_minute": 8790,
+		"p95_warm": 6036,
+		"p99_worst_minute": 8790
+	}
+}

@@ -116,6 +116,7 @@ def test_alias_file_is_complete():
     ("Example Growth Fund - Direct Plan", ("direct", "unknown")),
     ("Example Fund - Direct - Bonus Growth", ("direct", "unknown")),
     ("Kotak Gold ETF", ("unknown", "unknown")),
+    ("Tata Small Cap Fund-Direct Plan-Payout of Income Distribution cum capital withdrawal", ("direct", "idcw")),
 ])
 def test_kind_is_read_from_the_name_only_when_it_is_explicit(name, expected):
     assert store.kind_from_name(name) == expected
@@ -123,11 +124,13 @@ def test_kind_is_read_from_the_name_only_when_it_is_explicit(name, expected):
 
 def test_unlabelled_funds_are_fixed_before_history_is_stored(db):
     midcap = row(code=127042, name="Motilal Oswal Midcap Fund-Direct Plan-Growth Option")
-    store.upsert_funds(db, [midcap, row()], GROWTH)
+    labelled_other = row(code=7, name="Example Midcap Fund - Regular Plan - Growth Option")
+    store.upsert_funds(db, [midcap, labelled_other, row()], {**GROWTH, 7: ("regular", "other")})
     store.fill_unknown_kinds(db)
     store.insert_history(db, [midcap], "2026-12-30")
     assert db.all("SELECT plan, option FROM funds WHERE code = 127042") == [("direct", "growth")]
     assert db.all("SELECT code FROM nav_history") == [(127042,)]
+    assert db.all("SELECT option FROM funds WHERE code = 7") == [("growth",)]
     before = db.written
     store.fill_unknown_kinds(db)
     assert db.written == before

@@ -1,36 +1,36 @@
 {
-	"measured_at": "2026-12-31T02:37:44.601Z",
+	"measured_at": "2026-12-31T02:43:45.449Z",
 	"from": "one laptop in India, including network time",
 	"all": {
 		"calls": 100,
-		"median_ms": 514,
-		"p95_ms": 986
+		"median_ms": 505,
+		"p95_ms": 977
 	},
 	"tools": {
 		"search_funds": {
 			"calls": 20,
-			"median_ms": 504,
-			"p95_ms": 529
+			"median_ms": 498,
+			"p95_ms": 522
 		},
 		"get_nav": {
 			"calls": 20,
-			"median_ms": 505,
-			"p95_ms": 522
+			"median_ms": 500,
+			"p95_ms": 510
 		},
 		"calculate_return": {
 			"calls": 20,
-			"median_ms": 817,
-			"p95_ms": 842
+			"median_ms": 812,
+			"p95_ms": 834
 		},
 		"compare_funds": {
 			"calls": 20,
-			"median_ms": 978,
-			"p95_ms": 997
+			"median_ms": 973,
+			"p95_ms": 994
 		},
 		"get_data_status": {
 			"calls": 20,
-			"median_ms": 501,
-			"p95_ms": 517
+			"median_ms": 496,
+			"p95_ms": 506
 		}
 	}
 }

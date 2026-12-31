@@ -1,0 +1,10 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "io.github.patelhashilkumar/fundfacts",
+	"title": "FundFacts",
+	"description": "Indian mutual fund NAVs, past returns and comparison charts. Facts only, not advice.",
+	"version": "1.0.0",
+	"websiteUrl": "https://fundfacts.your-people.workers.dev",
+	"repository": { "url": "https://github.com/patelhashilkumar/fundfacts", "source": "github" },
+	"remotes": [{ "type": "streamable-http", "url": "https://fundfacts.your-people.workers.dev/mcp" }]
+}
