@@ -1,8 +1,28 @@
+<div align="center">
+
+<a href="https://fundfacts.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="The home page: a rosette like the one on a banknote, drawn from a fund's real price history"></a>
+
 # FundFacts
 
-An MCP server that lets AI assistants look up Indian mutual fund prices, work out past returns and compare funds, with a chart that opens inside the assistant.
+**Indian mutual fund facts, inside your AI assistant.**
 
-**Use it:** add `https://fundfacts.your-people.workers.dev/mcp` as a custom connector in an assistant that supports remote MCP servers. No login, no key. [About page](https://fundfacts.your-people.workers.dev).
+<a href="https://fundfacts.your-people.workers.dev"><img alt="Open the live site" src="https://img.shields.io/badge/live_site-open-5a3ea6?style=for-the-badge"></a>
+
+<a href="https://github.com/patelhashilkumar/fundfacts/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/fundfacts/actions/workflows/ci-deploy.yml/badge.svg"></a>
+<img alt="MCP: 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-5a3ea6">
+<img alt="runs on: Cloudflare Workers" src="https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-5a3ea6">
+<img alt="tests: 90 + 71" src="https://img.shields.io/badge/tests-90%20%2B%2071-5a3ea6">
+<img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
+
+<a href="#what-it-can-do">What it can do</a> &nbsp;•&nbsp; <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>
+
+</div>
+
+| **20 of 20** | **505 ms** | **₹0** |
+| :---: | :---: | :---: |
+| returns match a separate calculation | median time for one call, from a laptop in India | to run, with no login or key |
+
+**Use it:** add `https://fundfacts.your-people.workers.dev/mcp` as a custom connector in an assistant that supports remote MCP servers. No login, no key. You can also [look up a fund on the site](https://fundfacts.your-people.workers.dev/#ask).
 
 ![Three funds compared from December 2021 to December 2026, each starting at 100](docs/chart.png)
 
@@ -57,10 +77,25 @@ npm run setup
 
 That installs everything, loads [33 real funds](sample) into a local database and starts the server. The loader's tests need [uv](https://docs.astral.sh/uv/): `uv run pytest`.
 
-```text
-mfnav.in > GitHub Actions (twice a day) > checks > D1
-AI assistant > POST /mcp > tool > D1 > structured result + optional chart
+```mermaid
+flowchart LR
+  A[mfnav.in] -->|twice a day| B[GitHub Actions]
+  B --> C{Checks}
+  C -->|pass| D[(D1 database)]
+  E[AI assistant] -->|POST /mcp| F[Worker with 5 tools]
+  F --> D
+  F -->|facts and an optional chart| E
 ```
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| [`src/`](src) | The Worker: tools, limits, returns and the chart |
+| [`loader/`](loader) | Python that loads and checks the prices |
+| [`public/`](public) | The home page |
+| [`eval/`](eval) | 50 questions for small models |
+| [`results/`](results) | Every number in this file |
 
 ## Looking after it
 
@@ -73,3 +108,9 @@ AI assistant > POST /mcp > tool > D1 > structured result + optional chart
 NAV data via [mfnav.in](https://mfnav.in), first published by the Association of Mutual Funds in India. FundFacts is not affiliated with either. See [DATA_SOURCES.md](DATA_SOURCES.md) for the terms. The code is under the MIT licence; the data is not.
 
 Past returns do not predict future returns. This is not investment advice.
+
+Fonts: Rozha One and Hind by Indian Type Foundry (OFL).
+
+---
+
+**More projects:** [ModelGate](https://github.com/patelhashilkumar/modelgate) · [OrderTuner](https://github.com/patelhashilkumar/ordertuner) · [BolSeva](https://github.com/patelhashilkumar/bolseva) · [DemandOps](https://github.com/patelhashilkumar/demandops) · [InjectLab](https://github.com/patelhashilkumar/injectlab) · [SignBridge](https://github.com/patelhashilkumar/signbridge)
