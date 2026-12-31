@@ -21,6 +21,13 @@ export function monthLabel(date: string): string {
 	return `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
 }
 
+const DAY_LABELS_UNDER_DAYS = 120;
+const DAY_MS = 86_400_000;
+
+function dayLabel(date: string): string {
+	return `${Number(date.slice(8, 10))} ${MONTHS[Number(date.slice(5, 7)) - 1]}`;
+}
+
 function niceStep(range: number): number {
 	const rough = range / Y_TICKS;
 	const power = 10 ** Math.floor(Math.log10(rough));
@@ -70,13 +77,15 @@ export function buildChart(
 
 	const yTicks: Array<Tick> = [];
 	for (let value = bottom; value <= top + step / 2; value += step) {
-		yTicks.push({ at: yAt(value), label: String(round(value)) });
+		yTicks.push({ at: yAt(value), label: String(round(value, step < 1 ? 2 : 1)) });
 	}
 	const gaps = Math.max(1, Math.min(5, Math.floor(plotWidth / MIN_X_TICK_GAP)));
-	const xTicks = Array.from({ length: gaps + 1 }, (_, i) => {
+	const label = span < DAY_LABELS_UNDER_DAYS * DAY_MS ? dayLabel : monthLabel;
+	const allTicks = Array.from({ length: gaps + 1 }, (_, i) => {
 		const time = firstTime + (span * i) / gaps;
-		return { at: xAt(time), label: monthLabel(new Date(time).toISOString()) };
+		return { at: xAt(time), label: label(new Date(time).toISOString()) };
 	});
+	const xTicks = allTicks.filter((tick, i) => tick.label !== allTicks[i - 1]?.label);
 	return { lines, xTicks, yTicks };
 }
 

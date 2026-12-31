@@ -140,3 +140,13 @@ def test_running_out_of_budget_keeps_and_records_the_finished_days(source):
     db.max_writes = 1000
     daily.run(None, db)
     assert statuses(db) == {"2026-12-30": "ok", "2026-12-29": "ok"}
+
+
+def test_a_run_after_a_long_outage_fills_the_gap(source):
+    db = LocalDb()
+    source["2026-12-01"] = day("2026-12-01", [row(1, date="2026-12-01")], received=8800)
+    daily.run(None, db)
+    for d in ("2026-12-10", "2026-12-15"):
+        source[d] = day(d, [row(1, date=d)], received=8800)
+    daily.run(None, db)
+    assert db.all("SELECT nav_date FROM nav_history") == [("2026-12-01",), ("2026-12-10",), ("2026-12-15",)]

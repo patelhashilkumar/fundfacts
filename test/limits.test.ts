@@ -49,6 +49,21 @@ describe("daily cap", () => {
 		});
 	});
 
+	it("cannot be passed by many calls at once", async () => {
+		await setUsage(DAILY_CALLS - 2, 0);
+		const results = await Promise.all(
+			Array.from({ length: 8 }, () => call("get_nav", { code: 120465 })),
+		);
+		expect(results.filter((result) => !result.isError)).toHaveLength(2);
+	});
+
+	it("stops writing once the cap is reached", async () => {
+		await setUsage(DAILY_CALLS, 0);
+		await call("get_nav", { code: 120465 });
+		const row = await env.DB.prepare("SELECT calls FROM usage").first();
+		expect(row).toEqual({ calls: DAILY_CALLS });
+	});
+
 	it("stops when too many rows were read", async () => {
 		await setUsage(1, DAILY_ROWS_READ);
 		expect((await call("search_funds", { query: "axis" })).isError).toBe(true);

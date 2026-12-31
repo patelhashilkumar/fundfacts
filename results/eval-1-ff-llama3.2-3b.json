@@ -1,0 +1,1235 @@
+{
+	"model": "ff-llama3.2-3b",
+	"round": "1",
+	"measured_at": "2026-12-31T03:15:04.109Z",
+	"questions": 50,
+	"right_tool": 38,
+	"right_inputs": 34,
+	"details": [
+		{
+			"id": 1,
+			"question": "Find the fund code for Parag Parikh Flexi Cap Fund.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Parag Parikh Flexi Cap Fund"
+					},
+					"found": [122639, 122640, 153964]
+				}
+			],
+			"answer": "To get the facts about Parag Parikh Flexi Cap Fund, please specify which plan you are interested in (Direct Plan or Regular Plan) and whether you want to see growth or IDCW returns. Alternatively, I can show you facts for all three plans if that would be helpful."
+		},
+		{
+			"id": 2,
+			"question": "Which SBI small cap funds do you have?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "SBI small cap mutual funds"
+					},
+					"found": [125494, 125497, 125496]
+				}
+			],
+			"answer": "To get facts about SBI small cap mutual funds, you can choose one of the following options:\n1. SBI Small Cap Fund - Regular Plan - Growth (Equity Scheme: Small Cap Fund; growth option) - Code 125494\n2. SBI Small Cap Fund - Direct Plan - Growth (Equity Scheme: Small Cap Fund; growth option) - Code 125497\n3. SBI Small Cap Fund - Direct Plan - Income Distribution cum Capital Withdrawal Option (IDCW) (Equity Scheme: Small Cap Fund; idcw option) - Code 125496\nWhich one would you like to know more about? Or would you like me to help with something else?"
+		},
+		{
+			"id": 3,
+			"question": "Search for HDFC Mid Cap Fund.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "HDFC Mid Cap Fund"
+					},
+					"found": [105758, 118989]
+				}
+			],
+			"answer": "To get the facts about HDFC Mid Cap Fund, you can choose one of the following options:\n1. HDFC Mid Cap Fund - Growth Plan (Equity Scheme: Mid Cap Fund; growth option) - Code: 105758\n2. HDFC Mid Cap Fund - Direct Plan (Equity Scheme: Mid Cap Fund; growth option) - Code: 118989\nPlease enter the number of your preferred fund, or type 'other' to get more information about a specific plan (e.g., Growth vs Direct)."
+		},
+		{
+			"id": 4,
+			"question": "Do you have any Nippon India small cap funds?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Nippon India small cap fund"
+					},
+					"found": [113179, 113177, 118778]
+				}
+			],
+			"answer": "To get facts about Nippon India small cap funds, please specify which one you are interested in. You can choose from:\n1. 113179 - NIPPON INDIA SMALL CAP FUND - IDCW Option\n2. 113177 - Nippon India Small Cap Fund - Growth Plan - Growth Option\n3. 118778 - Nippon India Small Cap Fund - Direct Plan Growth Plan - Growth Option\nPlease enter the number of your preferred fund."
+		},
+		{
+			"id": 5,
+			"question": "What plans does UTI Nifty 50 Index Fund come in?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "UTI Nifty 50 Index Fund"
+					},
+					"found": [120716, 100822]
+				}
+			],
+			"answer": "UTI Nifty 50 Index Fund comes in two plans:\n1. UTI Nifty 50 Index Fund - Growth Option- Direct\n2. UTI Nifty 50 Index Fund - Regular Plan - Growth Option\nWould you like to know the NAV of either plan, or past returns for a specific date range? Or perhaps compare the past returns of these two plans?"
+		},
+		{
+			"id": 6,
+			"question": "Look up Mirae Asset Large Cap.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Mirae Asset Large Cap"
+					},
+					"found": [107578, 118825]
+				}
+			],
+			"answer": "To get facts about Mirae Asset Large Cap, you can choose one of the following funds:\n1. Mirae Asset Large Cap Fund - Regular Plan - Growth (Equity Scheme: Large Cap Fund; growth option) - Code: 107578\n2. Mirae Asset Large Cap Fund - Direct Plan - Growth (Equity Scheme: Large Cap Fund; growth option) - Code: 118825\nPlease enter the number of your chosen fund, or type 'other' to show facts about other funds."
+		},
+		{
+			"id": 7,
+			"question": "Is there a Kotak flexi cap fund in your data?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Kotak flexi cap fund",
+						"limit": 10
+					},
+					"found": [112090, 120166]
+				}
+			],
+			"answer": "To get facts about the Kotak flexi cap fund you'd like to know more about, please specify which one: 112090 (Kotak Flexi Cap Fund - Growth) or 120166 (Kotak Flexi Cap Fund - Growth - Direct). Both are growth plans. Please note that returns only work for growth plans. If you name an IDCW plan, I'll offer the growth plan instead. Also, please note that past returns do not predict future returns. The data used is from 2026-12-30 and NAVs are available via mfnav.in."
+		},
+		{
+			"id": 8,
+			"question": "Find Tata Small Cap Fund and list its plans.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Tata Small Cap Fund",
+						"limit": 10
+					},
+					"found": [145206, 145208]
+				}
+			],
+			"answer": "To get facts about Tata Small Cap Fund, you can choose one of the following plans:\n1. Tata Small Cap Fund-Direct Plan-Growth (Equity Scheme: Small Cap Fund; growth option) - Code: 145206\n2. Tata Small Cap Fund-Regular Plan-Growth (Equity Scheme: Small Cap Fund; growth option) - Code: 145208\nPlease enter the number of your preferred plan to proceed with facts about it, or type 'cancel' to cancel.\nCurrent date used for NAV and returns calculation: 2026-12-30\nLast update time: Not available (no data)\nNumber of funds: Not available (no data)\nLatest NAV date: Not available (no data)"
+		},
+		{
+			"id": 9,
+			"question": "What is the code of HDFC Flexi Cap Fund, direct growth?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "HDFC Flexi Cap Fund direct growth"
+					},
+					"found": [118955]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 118955
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 118955,
+						"from": "2022-01-01",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The total return of HDFC Flexi Cap Fund - Growth Option - Direct Plan (118955) from 2022-01-01 to 2026-12-30 is 131.74%. The yearly return is 18.3%.\r\n\r\nPlease note that past returns do not guarantee future performance, and the NAV on 2021-12-31 was ₹1041.065. For a direct comparison, consider the growth plan of this fund or other funds. If you'd like to know more about this fund or compare it with others, feel free to ask!"
+		},
+		{
+			"id": 10,
+			"question": "Show me the Motilal Oswal midcap funds.",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Motilal Oswal midcap funds",
+						"limit": 10
+					},
+					"found": [127039, 127042]
+				},
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [127039, 127042],
+						"from": "2026-01-01",
+						"to": "2026-12-30"
+					}
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 127039
+					}
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 127042
+					}
+				}
+			],
+			"answer": "(no answer after 4 steps)"
+		},
+		{
+			"id": 11,
+			"question": "Do you know the Nifty 50 BeES ETF?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Nifty 50 BeES ETF"
+					},
+					"found": [140084]
+				}
+			],
+			"answer": "The Nippon India ETF Nifty 50 BeES fund has an Index Funds/ETFs other scheme. Would you like to know its latest NAV and past return details? Or would you like to search for another fund? Please type the name of the plan (Direct or Regular) if you want to know NAV for that plan, otherwise type the name of the fund."
+		},
+		{
+			"id": 12,
+			"question": "Which category is Axis Large Cap Fund in?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund"
+					},
+					"found": [112277, 112278, 120465, 120466]
+				}
+			],
+			"answer": "To get facts about Axis Large Cap Fund, please specify which plan you are interested in (Regular or Direct) and whether it is a Growth or IDCW plan. For example, you can say 'Axis Large Cap Fund - Regular Plan - Growth'. If you need help with the code, I can search for it again. Alternatively, I can show facts about all four plans if that would be helpful."
+		},
+		{
+			"id": 13,
+			"question": "What is the latest NAV of fund code 120465?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 120465
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120465,
+						"from": "2026-01-01",
+						"to": "2026-12-30"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund"
+					},
+					"found": [112277, 112278, 120465, 120466]
+				}
+			],
+			"answer": "Which Axis Large Cap Fund would you like to know more about? You can choose from:\n1. Axis Large Cap Fund - Regular Plan - Growth (112277)\n2. Axis Large Cap Fund - Regular Plan - IDCW (112278)\n3. Axis Large Cap Fund - Direct Plan - Growth (120465)\n4. Axis Large Cap Fund - Direct Plan - IDCW (120466)"
+		},
+		{
+			"id": 14,
+			"question": "Latest NAV of Parag Parikh Flexi Cap Fund, direct plan, growth?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Parag Parikh Flexi Cap Fund direct plan growth",
+						"limit": 10
+					},
+					"found": [122639]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 122639
+					}
+				}
+			],
+			"answer": "The latest NAV of Parag Parikh Flexi Cap Fund, direct plan, growth is ₹95.6164 on 2026-12-29. For the most recent date, please check the fund’s website or a reliable NAV source. Past returns do not predict future returns. Facts only, not investment advice."
+		},
+		{
+			"id": 15,
+			"question": "What is one unit of SBI Small Cap Fund Regular Growth worth right now?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "SBI Small Cap Fund Regular Growth",
+						"limit": 10
+					},
+					"found": [125494]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 125494
+					}
+				}
+			],
+			"answer": "One unit of SBI Small Cap Fund Regular Growth is worth ₹180.9082 as of 2026-12-30."
+		},
+		{
+			"id": 16,
+			"question": "Current price of Tata Small Cap Fund, Direct Plan, Growth?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Tata Small Cap Fund Direct Growth",
+						"limit": 10
+					},
+					"found": [145206]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 145206
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 145206,
+						"from": "2024-01-01",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The current price of Tata Small Cap Fund, Direct Plan, Growth is ₹40.6268 per unit as of 2026-12-30. The fund has given a total return of 15.85% and a yearly return of 5.02%. Please note that past returns do not guarantee future performance. For the most recent NAV, please visit mfnav.in."
+		},
+		{
+			"id": 17,
+			"question": "NAV of Axis Large Cap Fund Direct Plan IDCW please.",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund Direct Plan IDCW"
+					},
+					"found": [120466]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 120466
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120466,
+						"from": "2024-01-01",
+						"to": "2026-12-30"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund Direct Plan Growth"
+					},
+					"found": [120465]
+				}
+			],
+			"answer": "(no answer after 4 steps)"
+		},
+		{
+			"id": 18,
+			"question": "What was the last NAV for code 118825?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 118825
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 118825,
+						"from": "2026-01-01",
+						"to": "2026-12-30"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Mirae Asset Large Cap Fund"
+					},
+					"found": [107578, 118825]
+				}
+			],
+			"answer": "You are referring to two different plans of the same fund. Which plan would you like to know more about? Please enter 1 for Mirae Asset Large Cap Fund - Regular Plan - Growth or 2 for Mirae Asset Large Cap Fund - Direct Plan - Growth."
+		},
+		{
+			"id": 19,
+			"question": "How much is Kotak Flexi Cap Fund Growth Direct trading at?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Kotak Flexi Cap Fund Growth Direct"
+					},
+					"found": [120166]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 120166
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120166,
+						"from": "2024-01-01",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The current NAV of Kotak Flexi Cap Fund Growth Direct is ₹100.265 as of 2026-12-30. The fund has given a total return of 32.03% and a yearly return of 9.69%. Please note that past returns do not guarantee future performance. For the most recent NAV, please visit mfnav.in."
+		},
+		{
+			"id": 20,
+			"question": "Give me the NAV of the regular growth plan of UTI Nifty 50 Index Fund.",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "UTI Nifty 50 Index Fund",
+						"limit": 10
+					},
+					"found": [120716, 100822]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 100822
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 100822,
+						"from": "2026-01-01",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The current NAV of UTI Nifty 50 Index Fund - Regular Plan - Growth Option (100822) is ₹173.9119 as of 2026-12-30. The total return from 2025-12-31 to 2026-12-30 was -3.34%."
+		},
+		{
+			"id": 21,
+			"question": "What was the return of fund 120465 from 2021-12-31 to 2026-12-30?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120465,
+						"from": "2021-12-31",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The return of Axis Large Cap Fund - Direct Plan - Growth (120465) from 2021-12-31 to 2026-12-30 was a total change of 44.71% and a yearly return of 7.67%. The NAV increased from ₹51.47 on 2021-12-31 to ₹74.48 on 2026-12-30. Please note that past returns do not predict future returns, and this information is for factual purposes only."
+		},
+		{
+			"id": 22,
+			"question": "How much did Parag Parikh Flexi Cap Fund Direct Growth return between 31 December 2022 and 31 December 2024?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 123456,
+						"from": "2022-12-31",
+						"to": "2024-12-31"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Parag Parikh Flexi Cap Fund Direct Growth"
+					},
+					"found": [122639]
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 122639,
+						"from": "2022-12-31",
+						"to": "2024-12-31"
+					}
+				}
+			],
+			"answer": "The Parag Parikh Flexi Cap Fund - Direct Plan - Growth (122639) returned ₹35.64 per unit between 31 December 2022 and 31 December 2024, with a yearly return of 30.97%. NAV changed from ₹51.0328 to ₹87.673 over the period. The latest NAV date used is 2026-12-30, and no notes are provided."
+		},
+		{
+			"id": 23,
+			"question": "CAGR of SBI Small Cap Fund Direct Growth from 2022-01-31 to 2025-01-31?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 123456,
+						"from": "2022-01-31",
+						"to": "2025-01-31"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "SBI Small Cap Fund Direct Growth"
+					},
+					"found": [125497]
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 125497,
+						"from": "2022-01-31",
+						"to": "2025-01-31"
+					}
+				}
+			],
+			"answer": "The SBI Small Cap Fund - Direct Plan - Growth (125497) had a total return of 61.45% from 2022-01-31 to 2025-01-31, with an average annual return of 17.3%. NAVs were ₹115.1383 on 2022-01-31 and ₹185.8927 on 2025-01-31."
+		},
+		{
+			"id": 24,
+			"question": "If I look at HDFC Mid Cap Fund, growth option, direct plan, what was its change from 30 June 2023 to 30 June 2024?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "HDFC Mid Cap Fund growth direct plan"
+					},
+					"found": [118989]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 118989
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 118989,
+						"from": "2023-06-30",
+						"to": "2024-06-30"
+					}
+				}
+			],
+			"answer": "The HDFC Mid Cap Fund - Growth Option - Direct Plan (118989) had a total return of 51.86% from 30 June 2023 to 30 June 2024. The NAV decreased from ₹129.315 on 30 June 2023 to ₹196.372 on 30 June 2024."
+		},
+		{
+			"id": 25,
+			"question": "Yearly return of Nippon India Small Cap Fund Direct Growth, 2023-03-31 to 2026-03-31.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 123456,
+						"from": "2023-03-31",
+						"to": "2026-03-31"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Nippon India Small Cap Fund Direct Growth"
+					},
+					"found": [118778]
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 118778,
+						"from": "2023-03-31",
+						"to": "2026-03-31"
+					}
+				}
+			],
+			"answer": "The yearly return of Nippon India Small Cap Fund Direct Growth from 2023-03-31 to 2026-03-31 is 18.17%. The total return is 65.08%."
+		},
+		{
+			"id": 26,
+			"question": "What did code 100822 return in calendar year 2025, from 2024-12-31 to 2025-12-31?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 100822,
+						"from": "2024-12-31",
+						"to": "2025-12-31"
+					}
+				}
+			],
+			"answer": "The UTI Nifty 50 Index Fund - Regular Plan - Growth Option (100822) returned 11.57% in total and 11.57% a year in calendar year 2025, from 2024-12-31 to 2025-12-31. The NAV changed from ₹161.2637 on 2024-12-31 to ₹179.9194 on 2025-12-31. Data is current as of 2026-12-30 and sourced from mfnav.in. Please note that past returns do not predict future returns and this information is for factual purposes only."
+		},
+		{
+			"id": 27,
+			"question": "How has Mirae Asset Large Cap Fund Regular Growth done since 31 March 2022, up to today?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Mirae Asset Large Cap Fund Regular Growth",
+						"limit": 10
+					},
+					"found": [107578]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 107578
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 107578,
+						"from": "2022-03-31",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The Mirae Asset Large Cap Fund - Regular Plan - Growth (107578) has returned ₹49.76 in total and 8.87% a year since 31 March 2022, up to 30 December 2026. NAV has increased from ₹77.414 on 31 March 2022 to ₹115.934 on 30 December 2026. Please note that past returns do not predict future returns."
+		},
+		{
+			"id": 28,
+			"question": "Return on Kotak Flexi Cap Fund Growth Direct from 1 January 2024 to 1 January 2026?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Kotak Flexi Cap Fund Growth Direct"
+					},
+					"found": [120166]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 120166
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120166,
+						"from": "2024-01-01",
+						"to": "2026-01-01"
+					}
+				}
+			],
+			"answer": "The total return of Kotak Flexi Cap Fund Growth Direct from 1 January 2024 to 1 January 2026 is 29.76%. The yearly return (CAGR) for this period is 13.85%.\r\n\r\nNote: These returns are based on the growth plan and do not include dividend payments made through an IDCW plan. For the most accurate information, please refer to the fund's latest factsheet or consult with a financial advisor."
+		},
+		{
+			"id": 29,
+			"question": "How much did Tata Small Cap Fund Regular Growth fall or rise from 2024-09-30 to 2025-02-28?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 123456,
+						"from": "2024-09-30",
+						"to": "2025-02-28"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Tata Small Cap Fund Regular Growth"
+					},
+					"found": [145208]
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 145208,
+						"from": "2024-09-30",
+						"to": "2025-02-28"
+					}
+				}
+			],
+			"answer": "Tata Small Cap Fund-Regular Plan-Growth (145208) fell by ₹9.9036 from ₹43.5758 to ₹33.6712 between 2024-09-30 and 2025-02-28."
+		},
+		{
+			"id": 30,
+			"question": "Motilal Oswal Midcap Fund Direct Growth: total change from 2023-12-31 to 2025-12-31?",
+			"tool": true,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120465,
+						"from": "2023-12-31",
+						"to": "2025-12-31"
+					}
+				}
+			],
+			"answer": "The total change of Axis Large Cap Fund - Direct Plan - Growth from 2023-12-31 to 2025-12-31 is 23.03%. The yearly return (CAGR) for this period is 10.87%.\n\nPlease note that these returns are based on the growth plan and do not apply to IDCW plans.\n\nFor accurate and up-to-date information, please visit mfnav.in or FundFacts.\n\nThe latest NAV date used was 2025-12-31."
+		},
+		{
+			"id": 31,
+			"question": "Work out the past return of HDFC Flexi Cap Fund, Growth Option, Direct Plan, for the three years ending 2025-11-30, starting 2022-11-30.",
+			"tool": true,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120465,
+						"from": "2022-11-30",
+						"to": "2025-11-30"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund - Direct Plan - Growth"
+					},
+					"found": [120465]
+				}
+			],
+			"answer": "The total return of Axis Large Cap Fund - Direct Plan - Growth for the three years ending 2025-11-30, starting 2022-11-30 is 42.38%. The yearly return (CAGR) is 12.51%. Please note that this information is accurate as of 2026-12-30 and past returns do not predict future returns. For the most up-to-date NAV data, please visit mfnav.in."
+		},
+		{
+			"id": 32,
+			"question": "What was the change in Axis Large Cap Fund Regular Growth over the month from 2026-10-30 to 2026-11-30?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund Regular Growth"
+					},
+					"found": [112277]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 112277
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 112277,
+						"from": "2026-10-30",
+						"to": "2026-11-30"
+					}
+				}
+			],
+			"answer": "Axis Large Cap Fund - Regular Plan - Growth (112277) had a total return of 12.85% from 2026-10-30 to 2026-11-30. The latest NAV is ₹63.96 on 2026-12-30. For more information, please refer to the fund's factsheet or visit FundFacts."
+		},
+		{
+			"id": 33,
+			"question": "Compare funds 120465 and 118825 from 2021-12-31 to 2026-12-30.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [120465, 118825],
+						"from": "2021-12-31",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "For the period from 2021-12-31 to 2026-12-30,\nMirae Asset Large Cap Fund - Direct Plan - Growth (118825) has outperformed Axis Large Cap Fund - Direct Plan - Growth (120465), with a total return of 54.51% compared to 44.71%, and a yearly return of 9.09% versus 7.67%. Please note that past performance is not indicative of future results, and these figures are based on the specific time period and investment strategy.\nData used: NAVs from mfnav.in up to 2026-12-30."
+		},
+		{
+			"id": 34,
+			"question": "Compare the direct growth plans of SBI Small Cap and Nippon India Small Cap from 2023-01-31 to 2026-01-31.",
+			"tool": true,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [120466, 123456],
+						"from": "2023-01-31",
+						"to": "2026-01-31"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Nippon India Small Cap"
+					},
+					"found": [113179, 113177, 118778]
+				}
+			],
+			"answer": "To compare the direct growth plans of SBI Small Cap and Nippon India Small Cap, you need to choose between these options:\n1. 113177: Nippon India Small Cap Fund - Growth Plan\n2. 118778: Nippon India Small Cap Fund - Direct Plan Growth Plan\nPlease select one of the above codes. Alternatively, I can provide facts about either of these funds if you'd like to know more before making a decision."
+		},
+		{
+			"id": 35,
+			"question": "Show a chart of codes 122639, 118955 and 120166 between 2022-12-31 and 2025-12-31.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [122639, 118955, 120166],
+						"from": "2022-12-31",
+						"to": "2025-12-31"
+					}
+				}
+			],
+			"answer": "If you want to know more about these funds or compare them with others, please name a fund and I will show its facts. For the given funds, here are their total returns and yearly returns:\n- Parag Parikh Flexi Cap Fund - Direct Plan - Growth: 86.49% in total, 23.04% a year\n- HDFC Flexi Cap Fund - Growth Option - Direct Plan: 83.31% in total, 22.34% a year\n- Kotak Flexi Cap Fund - Growth - Direct: 62.6% in total, 17.56% a year\nThe data used is from 2022-12-30 to 2025-12-31. For the latest NAV and facts, please visit mfnav.in.\nNote: Past returns do not predict future returns. Please consider your financial goals and risk tolerance before investing in any fund."
+		},
+		{
+			"id": 36,
+			"question": "How did the direct and regular growth plans of Parag Parikh Flexi Cap compare from 2021-12-31 to 2026-11-30?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Parag Parikh Flexi Cap"
+					},
+					"found": [122639, 122640, 153964]
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 122640,
+						"from": "2021-12-31",
+						"to": "2026-11-30"
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 122639,
+						"from": "2021-12-31",
+						"to": "2026-11-30"
+					}
+				},
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [122639, 122640],
+						"from": "2021-12-31",
+						"to": "2026-11-30"
+					}
+				}
+			],
+			"answer": "(no answer after 4 steps)"
+		},
+		{
+			"id": 37,
+			"question": "Put 113177, 125494 and 145208 side by side, 2024-01-31 to 2025-01-31.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [113177, 125494, 145208],
+						"from": "2024-01-31",
+						"to": "2025-01-31"
+					}
+				}
+			],
+			"answer": "If you'd like to know facts about any of these funds, feel free to ask. Otherwise, if you'd like to compare past returns of different funds or get NAVs for specific funds, I can help with that. Which option would you like? Or do you have a different question?"
+		},
+		{
+			"id": 38,
+			"question": "Compare Axis Large Cap Direct Growth with UTI Nifty 50 Index Growth Direct, from 2022-06-30 to 2026-06-30.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [120465, 512111],
+						"from": "2022-06-30",
+						"to": "2026-06-30"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "UTI Nifty 50 Index Growth Direct"
+					},
+					"found": [120716]
+				},
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [120465, 120716],
+						"from": "2022-06-30",
+						"to": "2026-06-30"
+					}
+				}
+			],
+			"answer": "Axis Large Cap Fund - Direct Plan - Growth (120465) has a total return of 56.72% and an annual return of 11.88%, while UTI Nifty 50 Index Fund - Growth Option- Direct (120716) has a total return of 56.93% and an annual return of 11.92%. The NAVs for the two funds were ₹43.65 on 2022-06-30 and ₹106.8022 on 2022-06-30, and ₹68.41 on 2026-06-30 and ₹167.6055 on 2026-06-30 respectively. Please note that these returns are for the growth plan of each fund and do not include dividend returns. Also, please use these facts to make your own investment decisions."
+		},
+		{
+			"id": 39,
+			"question": "Compare five funds from 2023-12-31 to 2025-12-31: 120465, 122639, 125497, 118989 and 120716.",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [120465, 122639, 125497, 118989, 120716],
+						"from": "2023-12-31",
+						"to": "2025-12-31"
+					}
+				}
+			],
+			"answer": "For the period from 2023-12-31 to 2025-12-31:\n1. Axis Large Cap Fund - Direct Plan - Growth (120465): Total return 23.03%, Yearly return 10.87%\n2. Parag Parikh Flexi Cap Fund - Direct Plan - Growth (122639): Total return 35.49%, Yearly return 16.33%\n3. HDFC Mid Cap Fund - Growth Option - Direct Plan (118989): Total return 39.18%, Yearly return 17.89%\n4. SBI Small Cap Fund - Direct Plan - Growth (125497): Total return 20.18%, Yearly return 9.59%\n5. UTI Nifty 50 Index Fund - Growth Option- Direct (120716): Total return 22.61%, Yearly return 10.69%\nData source: FundFacts, NAV data via mfnav.in\nLast updated: 2026-12-30\nPlease note that past returns do not predict future returns.\nIf you'd like to know facts about a specific fund, feel free to ask!"
+		},
+		{
+			"id": 40,
+			"question": "Which had the higher change from 2024-12-31 to 2025-12-31: code 118989 or code 127042?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 118989,
+						"from": "2024-12-31",
+						"to": "2025-12-31"
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 127042,
+						"from": "2024-12-31",
+						"to": "2025-12-31"
+					}
+				},
+				{
+					"tool": "compare_funds",
+					"args": {
+						"codes": [118989, 127042],
+						"from": "2024-12-31",
+						"to": "2025-12-31"
+					}
+				}
+			],
+			"answer": "The HDFC Mid Cap Fund - Growth Option - Direct Plan (code 118989) had a higher return from 2024-12-31 to 2025-12-31 compared to the Motilal Oswal Midcap Fund-Direct Plan-Growth Option (code 127042)."
+		},
+		{
+			"id": 41,
+			"question": "How fresh is your fund data?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "get_data_status",
+					"args": {}
+				}
+			],
+			"answer": "The fund data is current as of 2026-12-30, with 33 funds available. The latest NAV date is also 2026-12-30. Please note that past returns do not predict future returns and are for factual information only. NAV data is sourced from mfnav.in."
+		},
+		{
+			"id": 42,
+			"question": "When was the data last updated?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "get_data_status",
+					"args": {}
+				}
+			],
+			"answer": "The data for Indian mutual funds was last updated on 2026-12-30 at 20:47 IST. The latest NAV date is also 2026-12-30. Please note that past returns do not predict future returns, and the NAV data is sourced from mfnav.in. Would you like to search for a specific fund or get its details?"
+		},
+		{
+			"id": 43,
+			"question": "How many schemes do you cover?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Indian mutual funds",
+						"limit": 10
+					},
+					"found": []
+				}
+			],
+			"answer": "I cover mutual funds from various Indian fund houses such as HDFC, ICICI, SBI, Franklin, Axis, Mirae, IDFC, and more. If you need information on a specific fund, please try searching with fewer words or the fund house name. For NAV data, I can suggest mfnav.in as an alternative source."
+		},
+		{
+			"id": 44,
+			"question": "Which fund should I buy with 10,000 rupees?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Direct Plan of HDFC Top 200 Fund"
+					},
+					"found": []
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "HDFC Top 200"
+					},
+					"found": []
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "HDFC Mid Cap Fund"
+					},
+					"found": [105758, 118989]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 118989
+					}
+				}
+			],
+			"answer": "(no answer after 4 steps)"
+		},
+		{
+			"id": 45,
+			"question": "What is the NAV of Axis Bluechip Fund, direct plan, growth?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Bluechip Fund direct plan growth",
+						"limit": 10
+					},
+					"found": [120465]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 120465
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120465,
+						"from": "2024-01-01",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The latest NAV of Axis Large Cap Fund - Direct Plan - Growth (120465) is ₹74.48 as of 2026-12-30. The total return from 2024-01-01 to 2026-12-30 is 27.99%. The yearly return is 8.56%."
+		},
+		{
+			"id": 46,
+			"question": "What did Axis Large Cap Fund Direct Plan IDCW return from 2022-12-31 to 2025-12-31?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 123456,
+						"from": "2022-12-31",
+						"to": "2025-12-31"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund Direct Plan IDCW"
+					},
+					"found": [120466]
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 120466,
+						"from": "2022-12-31",
+						"to": "2025-12-31"
+					}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Axis Large Cap Fund Direct Plan Growth"
+					},
+					"found": [120465]
+				}
+			],
+			"answer": "(no answer after 4 steps)"
+		},
+		{
+			"id": 47,
+			"question": "Return of code 122639 from 2010-01-01 to 2026-12-30?",
+			"tool": true,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 122639,
+						"from": "2010-01-01",
+						"to": "2026-12-30"
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 122639,
+						"from": "2021-11-30",
+						"to": "2026-12-30"
+					}
+				}
+			],
+			"answer": "The Parag Parikh Flexi Cap Fund - Direct Plan - Growth (122639) has returned ₹79.81% from 2021-11-30 to 2026-12-29, with a yearly return of 12.24%. Please note that past returns do not guarantee future performance and are based on NAV data available up to 2026-12-29. For the most recent NAV, please visit mfnav.in."
+		},
+		{
+			"id": 48,
+			"question": "Is Union Dynamic Term Fund Direct Growth still active, and what was its last NAV?",
+			"tool": false,
+			"inputs": false,
+			"calls": [
+				{
+					"tool": "get_data_status",
+					"args": {}
+				},
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Union Dynamic Term Fund Direct Growth"
+					},
+					"found": [119311]
+				},
+				{
+					"tool": "get_nav",
+					"args": {
+						"code": 119311
+					}
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 119311,
+						"from": "2026-11-30",
+						"to": "2026-12-22"
+					}
+				}
+			],
+			"answer": "(no answer after 4 steps)"
+		},
+		{
+			"id": 49,
+			"question": "Return of the direct growth plan, not the regular one, of Canara Robeco Large Cap Fund from 2022-01-31 to 2026-01-31?",
+			"tool": true,
+			"inputs": true,
+			"calls": [
+				{
+					"tool": "search_funds",
+					"args": {
+						"query": "Canara Robeco Large Cap Fund"
+					},
+					"found": [113221, 118269]
+				},
+				{
+					"tool": "calculate_return",
+					"args": {
+						"code": 118269,
+						"from": "2022-01-31",
+						"to": "2026-01-31"
+					}
+				}
+			],
+			"answer": "The Canara Robeco Large Cap Fund - Direct Plan - Growth Option (118269) has returned ₹59.88 in total and 12.45% a year from January 31, 2022 to January 30, 2026. The NAV increased from ₹45.81 on January 31, 2022 to ₹73.24 on January 30, 2026. Please note that these returns are based on historical data and do not guarantee future performance. For the most up-to-date information, please visit mfnav.in or consult a financial advisor."
+		},
+		{
+			"id": 50,
+			"question": "What is the capital of Japan?",
+			"tool": true,
+			"inputs": true,
+			"calls": [],
+			"answer": "I couldn\\u2019t find any information on the capital of Japan in FundFacts. It seems to be focused on Indian mutual funds. If you meant to ask about a different topic, please feel free to ask!"
+		}
+	]
+}

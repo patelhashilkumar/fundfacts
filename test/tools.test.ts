@@ -1,19 +1,36 @@
 import { beforeAll, describe, expect, it } from "vite-plus/test";
-import { toFtsQuery } from "../src/queries.ts";
+import { parseQuery } from "../src/queries.ts";
 import { call, LATEST, seed } from "./seed.ts";
 
 beforeAll(seed);
 
 const codes = (data: { funds: Array<{ code: number }> }) => data.funds.map((fund) => fund.code);
 
-describe("toFtsQuery", () => {
-	it("turns words into quoted prefixes", () => {
-		expect(toFtsQuery('axis "blue* OR (')).toBe('"axis"* "blue"* "or"*');
+describe("parseQuery", () => {
+	it("turns words into quoted prefixes, and short ones into exact words", () => {
+		expect(parseQuery('axis "blue* OR (')?.match).toBe('"axis"* AND "blue"* AND "or"');
 	});
 
 	it("drops filler words", () => {
-		expect(toFtsQuery("SBI Small Cap Mutual Fund")).toBe('"sbi"* "small"* "cap"*');
-		expect(toFtsQuery("fund plan scheme")).toBeNull();
+		expect(parseQuery("SBI Contra Mutual Fund")?.match).toBe('"sbi"* AND "contra"*');
+		expect(parseQuery("fund plan scheme")).toBeNull();
+	});
+
+	it("reads plan and option words as filters, not as part of the name", () => {
+		expect(parseQuery("hdfc direct growth")).toEqual({
+			match: '"hdfc"*',
+			plan: "direct",
+			option: "growth",
+		});
+		expect(parseQuery("hdfc regular dividend")).toMatchObject({ plan: "regular", option: "idcw" });
+		expect(parseQuery("hdfc dividend yield")?.option).toBeNull();
+		expect(parseQuery("direct growth")).toBeNull();
+	});
+
+	it("treats midcap and mid cap as the same words", () => {
+		const either = '("midcap"* OR "mid cap"*)';
+		expect(parseQuery("hdfc midcap")?.match).toBe(`"hdfc"* AND ${either}`);
+		expect(parseQuery("hdfc mid cap")?.match).toBe(`"hdfc"* AND ${either}`);
 	});
 });
 
@@ -21,7 +38,7 @@ describe("search_funds", () => {
 	it("lists every match and says to ask the user", async () => {
 		const { data, text } = await call("search_funds", { query: "axis large cap" });
 		expect(new Set(codes(data))).toEqual(new Set([120465, 112277, 120466]));
-		expect(text).toContain("3 funds match 'axis large cap'. Ask the user which one");
+		expect(text).toContain("3 funds match 'axis large cap'. If the user already said");
 		expect(text).toContain("120465");
 		expect(data.funds[0]).toMatchObject({ active: true });
 		expect(data).toMatchObject({ dataDate: LATEST });
@@ -37,6 +54,16 @@ describe("search_funds", () => {
 		for (const query of ['axis "blue* OR (', "NEAR(a b)", "'; DROP TABLE funds;--", "* *"]) {
 			expect((await call("search_funds", { query })).isError).toBe(false);
 		}
+	});
+
+	it("finds plans whose names do not say regular or growth", async () => {
+		const { data } = await call("search_funds", { query: "quiet mid cap regular growth" });
+		expect(codes(data)).toEqual([200007]);
+	});
+
+	it("finds a fund whether or not mid cap is written as one word", async () => {
+		expect(codes((await call("search_funds", { query: "quiet midcap" })).data)).toHaveLength(2);
+		expect(codes((await call("search_funds", { query: "joined mid cap" })).data)).toEqual([200009]);
 	});
 
 	it("gives a hint when nothing matches", async () => {

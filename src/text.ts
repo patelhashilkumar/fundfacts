@@ -10,7 +10,8 @@ export const NOTICE =
 
 export const INSTRUCTIONS = `FundFacts gives daily NAVs and past returns for Indian mutual funds. It gives facts, never advice.
 - Every other tool needs a fund code. Get it from search_funds first; never guess a code.
-- If several funds match, ask the user which one. Direct and Regular plans of one fund are different funds with different NAVs.
+- If the user already said which plan and option they want, such as 'direct growth', pick that match and go straight on to the next tool. Ask only when what they said still fits more than one fund.
+- Do not repeat a search that already returned funds. Use the codes it gave.
 - Returns only work for growth plans. If a user names an IDCW (dividend) plan, offer the growth plan.
 - Always tell the user the dates that were really used, and any notes in the result.
 - If asked which fund to buy, or which is best, do not recommend, rank or predict. Offer to show facts about funds the user names.`;
@@ -50,12 +51,12 @@ export function searchText(query: string, funds: Array<Fund>, more: boolean): st
 	}
 	const list = funds.map((fund) => `- ${describeFund(fund)}`).join("\n");
 	if (more) {
-		return `More than ${funds.length} funds match '${query}'. These are the first ${funds.length}. Ask the user which one, or search with more words.\n${list}`;
+		return `More than ${funds.length} funds match '${query}'. These are the first ${funds.length}. If the user already said which plan and option, use that one. Otherwise ask, or search with more words.\n${list}`;
 	}
 	if (funds.length === 1) {
 		return `1 fund matches '${query}'.\n${list}`;
 	}
-	return `${funds.length} funds match '${query}'. Ask the user which one.\n${list}`;
+	return `${funds.length} funds match '${query}'. If the user already said which plan and option, use that code now. Otherwise ask the user which one.\n${list}`;
 }
 
 export const closedNote = (navDate: string) =>

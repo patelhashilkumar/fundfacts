@@ -46,6 +46,24 @@ export function navOnOrBefore(points: Array<NavPoint>, date: string): NavPoint |
 	return found;
 }
 
+// No fund moves this much between two month-ends. A unit split or merge does.
+const LARGEST_FALL = 0.6;
+const LARGEST_RISE = 1.7;
+
+/** The two neighbouring NAVs between which the fund changed its unit value, or null. */
+export function unitChange(points: Array<NavPoint>): [NavPoint, NavPoint] | null {
+	for (const [i, after] of points.entries()) {
+		const before = points[i - 1];
+		if (before) {
+			const ratio = after.nav / before.nav;
+			if (ratio < LARGEST_FALL || ratio > LARGEST_RISE) {
+				return [before, after];
+			}
+		}
+	}
+	return null;
+}
+
 export function refuseReason(option: string): string | null {
 	if (option === "growth") {
 		return null;

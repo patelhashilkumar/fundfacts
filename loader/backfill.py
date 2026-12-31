@@ -48,7 +48,7 @@ def run(client, db, months: int) -> int:
                 return 1
             kinds.update(store.resolve_kinds(client, page.rows, known | kinds.keys()))
             written = store.upsert_funds(db, page.rows, kinds)
-            written += store.fill_unknown_kinds(db)
+            written += store.fix_kinds(db)
             written += store.insert_history(db, page.rows, day)
             store.record_run(db, kind="backfill", nav_date=day, rows_seen=page.received, rows_written=written,
                              status="ok", counts=store.fund_counts(db, latest.isoformat()))

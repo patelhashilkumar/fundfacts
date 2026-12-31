@@ -70,6 +70,20 @@ describe("calculate_return", () => {
 		expect(data.notes.join(" ")).toContain("latest NAV");
 	});
 
+	it("refuses a period in which the unit value changed", async () => {
+		const { text, isError } = await call("calculate_return", range("2025-12-31", LATEST, 200006));
+		expect(isError).toBe(true);
+		expect(text).toContain("₹4570 on 2026-05-29 to ₹459 on 2026-06-30");
+		const after = await call("calculate_return", range("2026-06-30", LATEST, 200006));
+		expect(after.data.change).toBe(2.4);
+	});
+
+	it("says a fund had closed before the start date", async () => {
+		const { text, isError } = await call("calculate_return", range("2025-01-31", LATEST, 200002));
+		expect(isError).toBe(true);
+		expect(text).toContain("last NAV is from 2024-03-28");
+	});
+
 	it("explains bad dates in plain words", async () => {
 		const swapped = await call("calculate_return", range(LATEST, "2021-12-31"));
 		expect(swapped.text).toContain("must be before");

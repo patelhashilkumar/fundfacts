@@ -90,3 +90,20 @@ it("links compare_funds to a chart the app can open", async () => {
 	expect(JSON.stringify(contents[0])).toContain("<!doctype html>");
 	await client.close();
 });
+
+it("refuses batches, which would get around the visitor limit", async () => {
+	const response = await exports.default.fetch(MCP_URL, {
+		method: "POST",
+		headers: { "content-type": "application/json", host: new URL(MCP_URL).host },
+		body: ` [${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })}]`,
+	});
+	expect(response.status).toBe(400);
+});
+
+it("lets browser-based clients on other sites connect", async () => {
+	const origin = { origin: "https://assistant.example" };
+	expect((await post({ method: "tools/list" }, origin)).status).toBe(200);
+	const tooLarge = await post({ method: "x".repeat(17_000) }, origin);
+	expect(tooLarge.status).toBe(413);
+	expect(tooLarge.headers.get("access-control-allow-origin")).toBe("*");
+});

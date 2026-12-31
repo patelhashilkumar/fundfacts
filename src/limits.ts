@@ -37,23 +37,50 @@ export function resetText(now: Date): string {
 	return `resets at 00:00 UTC (05:30 IST), in ${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 }
 
-export async function isOverDailyCap(db: D1Database, now: Date): Promise<boolean> {
-	const usage = await db
+/** Counted for every call up front. Most calls read fewer rows, so they need only one write. */
+const ROWS_PER_CALL = 100;
+
+type Usage = { calls: number; rows_read: number };
+
+const isOver = (usage: Usage) => usage.calls > DAILY_CALLS || usage.rows_read > DAILY_ROWS_READ;
+
+/** Takes one call from today's allowance before any work is done. False when none is left. */
+export async function reserveCall(db: D1Database, now: Date): Promise<boolean> {
+	const day = today(now);
+	const used = await db
 		.prepare("SELECT calls, rows_read FROM usage WHERE day = ?")
-		.bind(today(now))
-		.first<{ calls: number; rows_read: number }>();
-	return usage !== null && (usage.calls >= DAILY_CALLS || usage.rows_read >= DAILY_ROWS_READ);
+		.bind(day)
+		.first<Usage>();
+	// Checked before writing, so refused calls cannot use up the daily writes.
+	if (used && (used.calls >= DAILY_CALLS || used.rows_read >= DAILY_ROWS_READ)) {
+		return false;
+	}
+	try {
+		const reserved = await db
+			.prepare(
+				`INSERT INTO usage (day, calls, rows_read) VALUES (?1, 1, ${ROWS_PER_CALL})
+				 ON CONFLICT(day) DO UPDATE SET calls = calls + 1, rows_read = rows_read + ${ROWS_PER_CALL}
+				 RETURNING calls, rows_read`,
+			)
+			.bind(day)
+			.first<Usage>();
+		return reserved === null || !isOver(reserved);
+	} catch (error) {
+		// Losing a count must not lose an answer.
+		console.warn("usage was not recorded", String(error));
+		return true;
+	}
 }
 
-/** Runs after the answer is sent. Losing a count must never lose an answer. */
-export async function recordUsage(db: D1Database, now: Date, rowsRead: number): Promise<void> {
+/** Runs after the answer is sent, and only for calls that read more than was reserved. */
+export async function recordExtraRows(db: D1Database, now: Date, rowsRead: number): Promise<void> {
+	if (rowsRead <= ROWS_PER_CALL) {
+		return;
+	}
 	try {
 		await db
-			.prepare(
-				`INSERT INTO usage (day, calls, rows_read) VALUES (?1, 1, ?2)
-				 ON CONFLICT(day) DO UPDATE SET calls = calls + 1, rows_read = rows_read + ?2`,
-			)
-			.bind(today(now), rowsRead)
+			.prepare("UPDATE usage SET rows_read = rows_read + ? WHERE day = ?")
+			.bind(rowsRead - ROWS_PER_CALL, today(now))
 			.run();
 	} catch (error) {
 		console.warn("usage was not recorded", String(error));

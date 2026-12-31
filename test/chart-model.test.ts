@@ -112,3 +112,21 @@ it("valueAt gives the last value on or before a date", () => {
 	expect(line && valueAt(line, "2024-03-01")?.value).toBe(100);
 	expect(line && valueAt(line, "2024-01-01")).toBeNull();
 });
+
+it("never repeats a label, even over a few days", () => {
+	const { xTicks, yTicks } = buildChart(
+		[
+			fund(1, [
+				["2026-12-28", 74.94],
+				["2026-12-29", 74.86],
+				["2026-12-30", 74.48],
+			]),
+		],
+		SIZE,
+	);
+	const labels = [xTicks, yTicks].map((ticks) => ticks.map((tick) => tick.label));
+	for (const list of labels) {
+		expect(new Set(list).size).toBe(list.length);
+	}
+	expect(labels[0]).toContain("28 Dec");
+});

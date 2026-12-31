@@ -6,7 +6,10 @@ const FULL_DAY_MIN_ROWS = 5000;
 const RECENT_RUNS = 60;
 const ACTIVE_DAYS = 10;
 const MAX_WORDS = 10;
-const FILLER = new Set(["fund", "funds", "plan", "scheme", "mutual"]);
+const MIN_PREFIX = 3;
+/** Enough for the largest fund house, and a ceiling on what one search can read. */
+const MAX_MATCHES = 500;
+const FILLER = new Set(["fund", "funds", "plan", "option", "scheme", "mutual"]);
 
 export type Db = Pick<D1Database, "prepare">;
 
@@ -60,16 +63,44 @@ export async function lastLoad(
 	reader: Reader,
 ): Promise<{ finishedAt: string; schemes: number } | null> {
 	return reader.first(
-		"SELECT finished_at AS finishedAt, funds_total AS schemes FROM load_runs ORDER BY id DESC LIMIT 1",
+		"SELECT finished_at AS finishedAt, funds_total AS schemes FROM load_runs WHERE status = 'ok' ORDER BY id DESC LIMIT 1",
 	);
 }
 
-/** Turns free text into a safe full-text query, or null when only filler words are left. */
-export function toFtsQuery(input: string): string | null {
-	const words = (input.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
-		.filter((word) => !FILLER.has(word))
-		.slice(0, MAX_WORDS);
-	return words.length === 0 ? null : words.map((word) => `"${word}"*`).join(" ");
+export type SearchQuery = { match: string; plan: string | null; option: string | null };
+
+const COMPOUND = /\b(mid|small|large|flexi|multi|blue)\s*(cap|chip)\b/g;
+
+const either = (joined: string) => {
+	const spaced = joined.replace(/(cap|chip)$/, " $1");
+	return `("${joined}"* OR "${spaced}"*)`;
+};
+
+/**
+ * Turns free text into a safe full-text query, or null when nothing in it names a fund.
+ * Plan and option words become filters, because about one regular plan in five does not say "Regular".
+ */
+export function parseQuery(input: string): SearchQuery | null {
+	const text = input.toLowerCase().replaceAll(COMPOUND, "$1$2");
+	const words = (text.match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, MAX_WORDS);
+	let plan: string | null = null;
+	let option: string | null = null;
+	const terms: Array<string> = [];
+	for (const [i, word] of words.entries()) {
+		if (word === "direct" || word === "regular") {
+			plan = word;
+		} else if (word === "growth") {
+			option = word;
+		} else if (word === "idcw" || (word === "dividend" && words[i + 1] !== "yield")) {
+			option = "idcw";
+		} else if (/^(?:mid|small|large|flexi|multi)cap$|^bluechip$/.test(word)) {
+			terms.push(either(word));
+		} else if (!FILLER.has(word)) {
+			// Short words must match whole, or "gr" would read most of the index.
+			terms.push(word.length < MIN_PREFIX ? `"${word}"` : `"${word}"*`);
+		}
+	}
+	return terms.length === 0 ? null : { match: terms.join(" AND "), plan, option };
 }
 
 const daysBefore = (date: string, days: number) =>
@@ -86,18 +117,21 @@ export async function searchFunds(
 	limit: number,
 	latestDay: string,
 ): Promise<Array<Fund>> {
-	const match = toFtsQuery(query);
-	if (match === null) {
+	const parsed = parseQuery(query);
+	if (parsed === null) {
 		return [];
 	}
 	const rows = await reader.all<FundRow>(
 		`SELECT f.code, f.name, f.category, f.plan, f.option, f.nav, f.nav_date
-		 FROM funds_fts JOIN funds AS f ON f.code = funds_fts.rowid
-		 WHERE funds_fts MATCH ?1
-		 ORDER BY f.nav_date >= ?2 DESC, funds_fts.rank, f.code LIMIT ?3`,
-		match,
+		 FROM (SELECT rowid AS id, rank AS score FROM funds_fts WHERE funds_fts MATCH ?1 LIMIT ${MAX_MATCHES}) AS m
+		 JOIN funds AS f ON f.code = m.id
+		 WHERE (?4 = '' OR f.plan = ?4) AND (?5 = '' OR f.option = ?5)
+		 ORDER BY f.nav_date >= ?2 DESC, m.score, f.code LIMIT ?3`,
+		parsed.match,
 		daysBefore(latestDay, ACTIVE_DAYS),
 		limit,
+		parsed.plan ?? "",
+		parsed.option ?? "",
 	);
 	return rows.map((row) => toFund(row, latestDay));
 }

@@ -30,6 +30,7 @@ ON CONFLICT(code) DO UPDATE SET
   name = excluded.name, category = excluded.category,
   nav = excluded.nav, nav_date = excluded.nav_date
 WHERE excluded.nav_date > funds.nav_date
+   OR (excluded.nav_date = funds.nav_date AND excluded.nav <> funds.nav)
 """
 
 INSERT_HISTORY = """
@@ -37,7 +38,7 @@ INSERT INTO nav_history (code, nav_date, nav)
 SELECT f.code, ?2, j.value->>1
 FROM json_each(?1) AS j JOIN funds AS f ON f.code = j.value->>0
 WHERE f.option = 'growth'
-ON CONFLICT DO NOTHING
+ON CONFLICT(code, nav_date) DO UPDATE SET nav = excluded.nav WHERE excluded.nav <> nav_history.nav
 """
 
 SET_KINDS = """
@@ -45,9 +46,11 @@ UPDATE funds SET plan = j.value->>1, option = j.value->>2
 FROM json_each(?1) AS j WHERE funds.code = j.value->>0
 """
 
-# "Growth" counts only at the end, as the option. "Example Growth Fund" is just a name.
-GROWTH_OPTION = re.compile(r"\bgrowth(\s+(plan|option))*\W*$", re.IGNORECASE)
-PAYS_OUT = re.compile(r"\b(idcw|dividend|payout|income distribution)\b", re.IGNORECASE)
+# The last of these words in a name states its option. "Growth" counts only where an option can stand,
+# because "Example Growth Fund" is just a name.
+OPTION_WORDS = re.compile(r"\b(?:(?P<growth>growth)(?=\s*(?:plan|option|[-–()/]|$))"
+                          r"|(?P<idcw>idcw|dividend(?!\s+yield)|payout|income distribution)"
+                          r"|(?P<other>bonus))\b", re.IGNORECASE)
 PLAN = re.compile(r"\b(direct|regular)\b", re.IGNORECASE)
 
 ADD_ALIAS = """
@@ -96,22 +99,21 @@ def resolve_kinds(client, rows: list[NavRow], known: set[int]) -> dict[int, tupl
 
 
 def kind_from_name(name: str) -> tuple[str, str]:
-    """Plan and option as the name states them, for funds the source leaves unlabelled."""
+    """Plan and option as the name states them."""
     plan = PLAN.search(name)
-    if PAYS_OUT.search(name):
-        option = "idcw"
-    elif GROWTH_OPTION.search(name) and not re.search(r"\bbonus\b", name, re.IGNORECASE):
-        option = "growth"
-    else:
-        option = "unknown"
-    return plan.group(1).lower() if plan else "unknown", option
+    words = [match.lastgroup for match in OPTION_WORDS.finditer(name)]
+    return plan.group(1).lower() if plan else "unknown", words[-1] if words else "unknown"
 
 
-def fill_unknown_kinds(db) -> int:
+def fix_kinds(db) -> int:
+    """The source leaves some funds unlabelled and calls a few payout plans growth. Trust the name there.
+
+    An IDCW label is never changed: refusing a return is safer than showing a wrong one.
+    """
     fixes = []
-    for fund in db.run("SELECT code, name, plan FROM funds WHERE option IN ('unknown', 'other')").rows:
+    for fund in db.run("SELECT code, name, plan, option FROM funds WHERE option <> 'idcw'").rows:
         plan, option = kind_from_name(fund["name"])
-        if option != "unknown":
+        if option not in ("unknown", fund["option"]):
             fixes.append([fund["code"], plan if fund["plan"] == "unknown" else fund["plan"], option])
     return sum(db.run(SET_KINDS, [batch]).rows_written for batch in batches(fixes))
 
@@ -135,6 +137,11 @@ def baseline(db) -> int | None:
     rows = db.run("SELECT rows_seen FROM load_runs WHERE kind = 'daily' AND status = 'ok' "
                   f"AND rows_seen >= {FULL_DAY_MIN_ROWS} ORDER BY nav_date DESC, id DESC LIMIT 1").rows
     return rows[0]["rows_seen"] if rows else None
+
+
+def last_full_day(db) -> str | None:
+    return db.run("SELECT MAX(nav_date) AS day FROM load_runs WHERE kind = 'daily' AND status = 'ok' "
+                  f"AND rows_seen >= {FULL_DAY_MIN_ROWS}").rows[0]["day"]
 
 
 def fund_counts(db, latest_full_day: str) -> tuple[int, int]:

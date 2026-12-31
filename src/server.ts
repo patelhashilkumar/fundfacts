@@ -8,7 +8,7 @@ import type { CallToolResult } from "@modelcontextprotocol/server";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import chartHtml from "../dist/chart/index.html?raw";
-import { isOverDailyCap, recordUsage } from "./limits.ts";
+import { recordExtraRows, reserveCall } from "./limits.ts";
 import type { Fund } from "./queries.ts";
 import {
 	firstNavDate,
@@ -22,7 +22,7 @@ import {
 	series,
 } from "./queries.ts";
 import type { NavPoint, ReturnResult } from "./returns.ts";
-import { computeReturn, daysBetween, isRealDate, refuseReason } from "./returns.ts";
+import { computeReturn, daysBetween, isRealDate, refuseReason, unitChange } from "./returns.ts";
 import { buildOnce } from "./schema-cache.ts";
 import {
 	closedNote,
@@ -123,7 +123,7 @@ function guarded<A>(handler: (args: A, context: Context) => Promise<CallToolResu
 		const now = new Date();
 		const reader = new Reader(env.DB);
 		try {
-			if (await isOverDailyCap(env.DB, now)) {
+			if (!(await reserveCall(env.DB, now))) {
 				return toolError(limitReached(now));
 			}
 			const dataDate = await latestFullDay(reader);
@@ -131,7 +131,7 @@ function guarded<A>(handler: (args: A, context: Context) => Promise<CallToolResu
 				return toolError("FundFacts has no data yet. Please try again later.");
 			}
 			const result = await handler(args, { reader, dataDate });
-			waitUntil(recordUsage(env.DB, now, reader.rowsRead));
+			waitUntil(recordExtraRows(env.DB, now, reader.rowsRead));
 			return result;
 		} catch (error) {
 			if (isQuotaError(error)) {
@@ -177,7 +177,7 @@ function returnNotes(
 
 type Outcome =
 	| { error: string }
-	| { result: ReturnResult; notes: Array<string>; start: NavPoint; end: NavPoint };
+	| { result: ReturnResult; notes: Array<string>; points: Array<NavPoint> };
 
 async function returnFor(
 	fund: Fund,
@@ -193,6 +193,9 @@ async function returnFor(
 		return { error: refused + hint };
 	}
 	const { reader } = context;
+	if (!fund.active && asked.from >= fund.navDate) {
+		return { error: `${closedNote(fund.navDate)} Choose a start date before that.` };
+	}
 	const start = await navAt(reader, fund.code, asked.from);
 	if (start === null) {
 		const first = await firstNavDate(reader, fund.code);
@@ -209,8 +212,16 @@ async function returnFor(
 			error: `Both dates use the NAV of ${start.date}, so there is no return to show. Older history is month-end only. Choose dates that are further apart.`,
 		};
 	}
+	const points = await series(reader, fund.code, start, end);
+	const changed = unitChange(points);
+	if (changed !== null) {
+		const [before, after] = changed;
+		return {
+			error: `The NAV went from ₹${before.nav} on ${before.date} to ₹${after.nav} on ${after.date}. A jump that big usually means the fund changed its unit value (a split or merge), so a return worked out from NAVs would be wrong. Choose dates that are both before or both after it.`,
+		};
+	}
 	const result = computeReturn(start, end);
-	return { result, notes: returnNotes(fund, context, asked, result), start, end };
+	return { result, notes: returnNotes(fund, context, asked, result), points };
 }
 
 const publicFund = ({ code: id, name, category, plan, option, active }: Fund) => ({
@@ -297,7 +308,7 @@ const compare = guarded(async ({ codes, ...asked }: z.output<typeof schemas.comp
 				line: {
 					code: fund.code,
 					name: fund.name,
-					points: await series(context.reader, fund.code, outcome.start, outcome.end),
+					points: outcome.points,
 				},
 			};
 		}),
@@ -355,7 +366,7 @@ export function createServer(): McpServer {
 		{
 			title: "Search funds",
 			description:
-				"Find Indian mutual funds by name and get their codes. Call this first whenever the user names a fund. Old names work too. If several match, ask the user which one.",
+				"Find Indian mutual funds by name and get their codes. Call this first whenever the user names a fund. Old names work too. Include the plan and option if the user gave them, such as 'axis large cap direct growth'.",
 			inputSchema: schemas.search,
 			outputSchema: schemas.searchOut,
 			annotations: readOnly,

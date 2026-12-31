@@ -8,13 +8,17 @@ from loader import mfnav, store
 from loader.checks import classify_day, is_full_day
 from loader.d1 import D1, BudgetReached
 
+MAX_DAYS_BACK = 31
 DAYS_BACK = 5  # some funds report a day late, and holidays are only proved by a later full day
 STATUS = {"load": "ok", "hold": "held", "stop": "stopped"}
 
 
 def run(client, db) -> int:
     last = date.fromisoformat(mfnav.latest_date(client))
-    dates = [(last - timedelta(days=n)).isoformat() for n in reversed(range(DAYS_BACK))]
+    stored = store.last_full_day(db)
+    missed = (last - date.fromisoformat(stored)).days + 1 if stored else 0
+    days = min(max(DAYS_BACK, missed), MAX_DAYS_BACK)
+    dates = [(last - timedelta(days=n)).isoformat() for n in reversed(range(days))]
     pages = [page for page in (mfnav.fetch_day(client, d) for d in dates) if page.received or page.total]
 
     # Decide about every day before writing anything.
@@ -42,7 +46,7 @@ def run(client, db) -> int:
             if action == "load":
                 kinds = store.resolve_kinds(client, page.rows, known)
                 written = store.upsert_funds(db, page.rows, kinds)
-                written += store.fill_unknown_kinds(db)
+                written += store.fix_kinds(db)
                 written += store.insert_history(db, page.rows, page.nav_date)
                 known |= {r.code for r in page.rows}
             store.record_run(db, kind="daily", nav_date=page.nav_date, rows_seen=page.received,

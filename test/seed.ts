@@ -58,6 +58,16 @@ export const FUNDS: Array<Seed> = [
 	},
 	{ code: 200003, name: "Edge Ten Days - Direct - Growth", navDate: "2026-12-20" },
 	{ code: 200004, name: "Edge Eleven Days - Direct - Growth", navDate: "2026-12-19" },
+	{
+		code: 200006,
+		name: "Split Liquid Fund - Direct - Growth",
+		nav: 470,
+		history: { "2025-12-31": 4400, "2026-05-29": 4570, "2026-06-30": 459, [LATEST]: 470 },
+	},
+	// A regular growth plan whose name does not say so, as with about one in five real ones.
+	{ code: 200007, name: "Quiet Mid Cap Fund", plan: "regular" },
+	{ code: 200008, name: "Quiet Mid Cap Fund - Direct", plan: "direct" },
+	{ code: 200009, name: "Joined Midcap Index Fund - Direct - Growth" },
 	{ code: 200005, name: "Example Gold ETF", plan: "unknown", option: "unknown" },
 ];
 
@@ -71,6 +81,10 @@ export async function seed(): Promise<void> {
 			`INSERT INTO load_runs (kind, nav_date, rows_seen, rows_written, status, funds_total, funds_active, finished_at)
 			 VALUES ('daily', ?, 8333, 0, 'ok', 8784, 8700, '2026-12-31T02:13:41Z')`,
 		).bind(LATEST),
+		DB.prepare(
+			`INSERT INTO load_runs (kind, nav_date, rows_seen, rows_written, status, funds_total, funds_active, finished_at)
+			 VALUES ('daily', '2026-12-31', 600, 0, 'held', 1, 1, '2026-12-31T23:00:00Z')`,
+		),
 	);
 	for (const fund of FUNDS) {
 		statements.push(

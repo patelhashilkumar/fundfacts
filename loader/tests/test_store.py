@@ -114,7 +114,11 @@ def test_alias_file_is_complete():
     ("Example Growth Fund - Direct - Dividend Payout", ("direct", "idcw")),
     ("Example Growth Fund", ("unknown", "unknown")),  # "Growth" is the fund's name, not its option
     ("Example Growth Fund - Direct Plan", ("direct", "unknown")),
-    ("Example Fund - Direct - Bonus Growth", ("direct", "unknown")),
+    ("NIPPON INDIA SMALL CAP FUND - Growth Plan - Bonus Option", ("unknown", "other")),
+    ("Example Dividend Yield Fund - Growth", ("unknown", "growth")),  # "Dividend Yield" is a category
+    ("Example Dividend Yield Fund - Growth Option - Direct Plan", ("direct", "growth")),
+    ("Example Dividend Yield Fund - Direct Plan", ("direct", "unknown")),
+    ("Nippon India Vision Fund - GROWTH PLAN - IDCW Option", ("unknown", "idcw")),
     ("Kotak Gold ETF", ("unknown", "unknown")),
     ("Tata Small Cap Fund-Direct Plan-Payout of Income Distribution cum capital withdrawal", ("direct", "idcw")),
 ])
@@ -126,11 +130,33 @@ def test_unlabelled_funds_are_fixed_before_history_is_stored(db):
     midcap = row(code=127042, name="Motilal Oswal Midcap Fund-Direct Plan-Growth Option")
     labelled_other = row(code=7, name="Example Midcap Fund - Regular Plan - Growth Option")
     store.upsert_funds(db, [midcap, labelled_other, row()], {**GROWTH, 7: ("regular", "other")})
-    store.fill_unknown_kinds(db)
+    store.fix_kinds(db)
     store.insert_history(db, [midcap], "2026-12-30")
     assert db.all("SELECT plan, option FROM funds WHERE code = 127042") == [("direct", "growth")]
     assert db.all("SELECT code FROM nav_history") == [(127042,)]
     assert db.all("SELECT option FROM funds WHERE code = 7") == [("growth",)]
     before = db.written
-    store.fill_unknown_kinds(db)
+    store.fix_kinds(db)
     assert db.written == before
+
+
+def test_a_payout_plan_labelled_growth_is_corrected(db):
+    wrong = row(code=119588, name="Sundaram Small Cap Fund - Direct Plan - Half Yearly Payout (IDCW)")
+    fine = row(code=8, name="Example Dividend Yield Fund - Growth Option - Direct Plan")
+    store.upsert_funds(db, [wrong, fine], {119588: ("direct", "growth"), 8: ("direct", "growth")})
+    store.fix_kinds(db)
+    assert db.all("SELECT code, option FROM funds ORDER BY code") == [(8, "growth"), (119588, "idcw")]
+
+
+def test_a_growth_name_never_overrides_an_idcw_label(db):
+    store.upsert_funds(db, [row(code=9, name="Example Fund - Growth")], {9: ("direct", "idcw")})
+    store.fix_kinds(db)
+    assert db.all("SELECT option FROM funds") == [("idcw",)]
+
+
+def test_a_corrected_nav_replaces_the_old_one(db):
+    for nav in (10, 20):
+        store.upsert_funds(db, [row(nav=nav)], GROWTH)
+        store.insert_history(db, [row(nav=nav)], "2026-12-30")
+    assert current(db) == [(20.0, "2026-12-30")]
+    assert db.all("SELECT nav FROM nav_history") == [(20.0,)]

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
-import { computeReturn, isRealDate, navOnOrBefore, refuseReason } from "../src/returns.ts";
+import {
+	computeReturn,
+	isRealDate,
+	navOnOrBefore,
+	refuseReason,
+	unitChange,
+} from "../src/returns.ts";
 
 const p = (date: string, nav: number) => ({ date, nav });
 
@@ -74,4 +80,17 @@ it("knows real dates from impossible ones", () => {
 	expect(isRealDate("2023-02-30")).toBe(false);
 	expect(isRealDate("30-12-2026")).toBe(false);
 	expect(isRealDate("2026-1-5")).toBe(false);
+});
+
+describe("unitChange", () => {
+	it("finds a split, where the NAV jumps between two dates", () => {
+		const split = [p("2026-05-29", 4570), p("2026-06-30", 459), p("2026-07-31", 461)];
+		expect(unitChange(split)).toEqual([p("2026-05-29", 4570), p("2026-06-30", 459)]);
+		expect(unitChange([p("2026-05-29", 100), p("2026-06-30", 1000)])).not.toBeNull();
+		expect(unitChange([p("2026-05-29", 100), p("2026-06-30", 52)])).not.toBeNull();
+	});
+
+	it("accepts even a very bad or very good month", () => {
+		expect(unitChange([p("2020-02-28", 100), p("2020-03-31", 62), p("2020-04-30", 95)])).toBeNull();
+	});
 });
