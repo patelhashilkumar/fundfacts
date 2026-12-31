@@ -1,0 +1,88 @@
+{
+	"nav_date": "2026-12-30",
+	"total": 8,
+	"page": 1,
+	"page_size": 10000,
+	"data": [
+		{
+			"scheme_code": 100033,
+			"scheme_name": "Aditya Birla Sun Life Large & Mid Cap Fund - Regular Growth",
+			"fund_house": "Aditya Birla Sun Life Mutual Fund",
+			"isin": "INF209K01165",
+			"category": "Equity Scheme",
+			"sub_category": "Large & Mid Cap Fund",
+			"nav": 960.85,
+			"day_change_pct": -0.4744
+		},
+		{
+			"scheme_code": 112277,
+			"scheme_name": "Axis Large Cap Fund - Regular Plan - Growth",
+			"fund_house": "Axis Mutual Fund",
+			"isin": "INF846K01164",
+			"category": "Equity Scheme",
+			"sub_category": "Large Cap Fund",
+			"nav": 63.96,
+			"day_change_pct": -0.4978
+		},
+		{
+			"scheme_code": 120465,
+			"scheme_name": "Axis Large Cap Fund - Direct Plan - Growth",
+			"fund_house": "Axis Mutual Fund",
+			"isin": "INF846K01DP8",
+			"category": "Equity Scheme",
+			"sub_category": "Large Cap Fund",
+			"nav": 74.48,
+			"day_change_pct": -0.5076
+		},
+		{
+			"scheme_code": 120466,
+			"scheme_name": "Axis Large Cap Fund - Direct Plan - IDCW",
+			"fund_house": "Axis Mutual Fund",
+			"isin": "INF846K01DN3",
+			"category": "Equity Scheme",
+			"sub_category": "Large Cap Fund",
+			"nav": 26.98,
+			"day_change_pct": -0.5162
+		},
+		{
+			"scheme_code": 101127,
+			"scheme_name": "ICICI Prudential Children's Fund - Regular Plan",
+			"fund_house": "ICICI Prudential Mutual Fund",
+			"isin": "INF109K01605",
+			"category": "Life Cycle Funds",
+			"sub_category": "Life Cycle Fund",
+			"nav": 313.97,
+			"day_change_pct": -0.9902
+		},
+		{
+			"scheme_code": 148234,
+			"scheme_name": "UTI - Credit Risk Fund (Segregated - 06032020) - Regular Plan - Annual Dividend Option",
+			"fund_house": "UTI Mutual Fund",
+			"isin": "INF789F1ARR5",
+			"category": "Debt Scheme",
+			"sub_category": "Credit Risk Fund",
+			"nav": 0.0,
+			"day_change_pct": null
+		},
+		{
+			"scheme_code": 100325,
+			"scheme_name": "LIC MF ULIS (5 Yrs. Single Premium)-Regular Plan-IDCW Reinvestment",
+			"fund_house": "LIC Mutual Fund",
+			"isin": null,
+			"category": "Equity Scheme",
+			"sub_category": "ELSS – Tax Saver Fund",
+			"nav": 37.4752,
+			"day_change_pct": -0.0858
+		},
+		{
+			"scheme_code": 103196,
+			"scheme_name": "Nippon India ELSS Tax Saver Fund-Growth Plan-Growth Option",
+			"fund_house": "Nippon India Mutual Fund",
+			"isin": "INF204K01GK4",
+			"category": "Equity Scheme",
+			"sub_category": "ELSS – Tax Saver Fund",
+			"nav": 133.9168,
+			"day_change_pct": -0.9048
+		}
+	]
+}
