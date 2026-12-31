@@ -1,5 +1,9 @@
 import { make, rupees } from "./text.js";
 
+// The page works without its movement, so a failure there must not stop anything.
+let moves = {};
+import("./motion.js").then((loaded) => (moves = loaded), (error) => console.warn("No movement here", error));
+
 const $ = (id) => document.getElementById(id);
 const longDay = (text) => new Date(`${text}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 /* How fresh the data is */
@@ -58,6 +62,7 @@ async function search(query) {
 			list.append(row);
 		}
 		$("answer").replaceChildren(make("h3", "Pick a fund"), list);
+		moves.dealOut?.([...list.children]);
 	} catch (error) {
 		if (mine === turn) failed(error);
 	}
@@ -75,14 +80,16 @@ async function open(fund, query) {
 		const back = make("button", "Back to the results", "back");
 		back.type = "button";
 		back.addEventListener("click", () => void search(query));
+		const cost = make("p", rupees(price), "price");
 		$("answer").replaceChildren(
 			back,
 			make("h3", fund.name),
-			make("p", rupees(price), "price"),
+			cost,
 			make("p", `NAV on ${longDay(navDate)}`),
 			make("p", past && !past.isError ? past.content[0].text.split("\n")[0] : "The five-year return is not ready for this fund. Older prices are still being loaded.", "change"),
 			make("p", "Past returns do not predict future returns.", "fine"),
 		);
+		moves.reveal?.(cost);
 	} catch (error) {
 		if (mine === turn) failed(error);
 	}

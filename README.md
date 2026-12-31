@@ -11,7 +11,7 @@
 <a href="https://github.com/patelhashilkumar/fundfacts/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/fundfacts/actions/workflows/ci-deploy.yml/badge.svg"></a>
 <img alt="MCP: 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-b8562a">
 <img alt="runs on: Cloudflare Workers" src="https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-b8562a">
-<img alt="tests: 90 + 71" src="https://img.shields.io/badge/tests-90%20%2B%2071-b8562a">
+<img alt="tests: 92 + 71" src="https://img.shields.io/badge/tests-92%20%2B%2071-b8562a">
 <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
 
 <a href="#what-it-can-do">What it can do</a> &nbsp;•&nbsp; <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>
@@ -101,7 +101,7 @@ NAV data via [mfnav.in](https://mfnav.in), first published by the Association of
 
 Past returns do not predict future returns. This is not investment advice.
 
-Fonts: Playfair by Claus Eggers Sørensen and Figtree by Erik Kennedy (OFL). The pictures on the page are made with [Blender](https://www.blender.org) by the script in [`scripts/scene/`](scripts/scene).
+Fonts: Playfair by Claus Eggers Sørensen and Figtree by Erik Kennedy (OFL). The pictures on the page are made with [Blender](https://www.blender.org) by the script in [`scripts/scene/`](scripts/scene). Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
 
 ---
 
