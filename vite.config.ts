@@ -8,7 +8,8 @@ export default defineConfig({
 	lint: {
 		extends: [workersLint],
 		env: workersLint.env,
-		ignorePatterns: workersLint.ignorePatterns,
+		// The home page is plain browser code with no build step.
+		ignorePatterns: [...workersLint.ignorePatterns, "public/**"],
 		options: { typeAware: true, typeCheck: true },
 		overrides: [
 			{

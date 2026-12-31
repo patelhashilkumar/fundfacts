@@ -1,0 +1,95 @@
+/* The colours and engraving of an Indian ₹100 note: lavender paper, violet ink, marigold. */
+@font-face { font-family: Rozha; src: url(/fonts/rozha-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rozha; src: url(/fonts/rozha-one-devanagari-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+900-97F, U+20B9; }
+@font-face { font-family: Hind; src: url(/fonts/hind-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Hind; font-weight: 600; src: url(/fonts/hind-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Hind; src: url(/fonts/hind-latin-ext-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: Hind; font-weight: 600; src: url(/fonts/hind-latin-ext-600-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+20B9; }
+:root { color-scheme: light; --paper: #cdbcf5; --light: #eee6ff; --ink: #24104f; --mid: #5a3ea6; --gold: #ffb21a; --rose: #c2287e; --pad: clamp(1.1rem, 4.5vw, 4.5rem); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.12rem/1.55 Hind, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3, .big, .coin, .never { font-family: Rozha, Georgia, serif; font-weight: 400; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 9; }
+.skip:focus { top: 1rem; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem var(--pad); position: relative; z-index: 2; }
+.brand { display: flex; align-items: center; gap: .6rem; font: 400 1.5rem/1 Rozha, serif; text-decoration: none; }
+.top nav { display: flex; gap: clamp(.9rem, 2.4vw, 2rem); font-weight: 600; }
+.top nav a { text-decoration: none; padding: .5rem 0; }
+.top nav a:hover { text-decoration: underline; }
+
+.note { position: relative; overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 1rem; min-height: calc(100svh - 5rem); padding: 0 var(--pad) 3rem; }
+.words { position: relative; z-index: 2; }
+h1 { font-size: clamp(2.7rem, 5.9vw, 6.2rem); line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
+.lead { font-size: clamp(1.12rem, 1.5vw, 1.4rem); max-width: 34ch; margin: 1.5rem 0 1.8rem; }
+.go { display: flex; flex-wrap: wrap; gap: .8rem; }
+.button, button { font: 600 1.08rem/1 Hind, sans-serif; color: var(--ink); background: var(--gold); border: 0; border-radius: 99px; padding: 1.05rem 1.6rem .95rem; text-decoration: none; cursor: pointer; transition: transform .16s ease-out, background-color .16s ease; }
+.button:active, button:active { transform: scale(.97); }
+.button.quiet { background: none; box-shadow: inset 0 0 0 2px var(--ink); }
+#status { margin-top: 1.6rem; font-weight: 600; }
+
+.seal { position: relative; justify-self: center; width: min(100%, 47rem); }
+.lace { position: relative; aspect-ratio: 1; margin: -2rem -14% 0; display: grid; place-items: center; }
+.lace canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#front { animation: turn 240s linear infinite; }
+#back { animation: turn 320s linear infinite reverse; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.coin { position: relative; text-align: center; font-size: clamp(1.5rem, 3vw, 2.8rem); line-height: 1; }
+.coin small { display: block; font: 600 .85rem/1.3 Hind, sans-serif; margin-top: .45rem; }
+.seal figcaption { position: relative; z-index: 2; display: grid; gap: .3rem; justify-items: center; text-align: center; font-size: 1rem; margin-top: -1.5rem; }
+.seal select { font: 400 1.35rem/1.3 Rozha, serif; color: var(--ink); background: var(--light); border: 0; border-radius: 99px; padding: .5rem 1.2rem; max-width: 100%; cursor: pointer; }
+.seal figcaption span { max-width: 38ch; }
+
+.ask { background: var(--ink); color: var(--light); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 9vw, 8rem) var(--pad); }
+h2 { font-size: clamp(2.3rem, 4.8vw, 4.6rem); line-height: 1; margin-bottom: 1.1rem; }
+.ask-in > p { max-width: 40ch; }
+form { margin: 2rem 0 1.1rem; }
+form label { display: block; font-weight: 600; margin-bottom: .5rem; }
+form div { display: flex; background: var(--light); border-radius: 99px; padding: .35rem; }
+form input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: none; border: 0; padding: .4rem 1.2rem; border-radius: 99px; }
+.tries button { background: none; color: inherit; padding: .5rem .3rem; text-decoration: underline; text-underline-offset: .25em; font-weight: 400; }
+.answer { min-height: 24rem; align-self: stretch; background: var(--light); color: var(--ink); border-radius: 2rem; padding: clamp(1.3rem, 3vw, 2.4rem); display: flex; flex-direction: column; }
+.answer .empty { margin: auto; max-width: 28ch; text-align: center; }
+.answer ul { list-style: none; padding: 0; margin: .6rem 0 0; }
+.answer li button { width: 100%; text-align: left; background: none; border-radius: 0; border-bottom: 1px solid #24104f33; padding: .95rem .2rem; line-height: 1.3; }
+.answer li button:hover { background: #cdbcf580; }
+.answer li small { display: block; font-weight: 400; margin-top: .2rem; }
+.answer .price { font: 400 clamp(3.4rem, 7vw, 6rem)/1 Rozha, serif; margin: .8rem 0 .2rem; }
+.answer .change { font-size: 1.2rem; font-weight: 600; margin-top: auto; padding-top: 1.4rem; }
+.answer .back { align-self: flex-start; background: none; padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; }
+.answer .fine { font-size: .95rem; margin-top: .5rem; }
+
+.connect { padding: clamp(4rem, 9vw, 8rem) var(--pad); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 clamp(2rem, 6vw, 6rem); }
+.connect > h2, .connect > p, .address, .connect > h3 { grid-column: 1; }
+.address { display: flex; align-items: center; gap: .6rem; background: var(--light); border-radius: 1.4rem; padding: .7rem .7rem .7rem 1.3rem; margin: 1.4rem 0 3rem; }
+.address code { flex: 1; min-width: 0; font: 600 1.02rem/1.4 Hind, sans-serif; overflow-wrap: anywhere; }
+.chat { grid-column: 2; grid-row: 1 / span 4; align-self: start; display: grid; gap: .8rem; padding: 1.5rem; border-radius: 2rem; background: var(--mid); color: #fff; }
+.chat p { padding: 1rem 1.3rem; border-radius: 1.4rem; }
+.chat .me { background: var(--ink); justify-self: end; max-width: 85%; border-bottom-right-radius: .3rem; }
+.chat .bot { background: var(--light); color: var(--ink); max-width: 92%; border-bottom-left-radius: .3rem; }
+h3 { font-size: 1.8rem; }
+dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2.4rem; margin-top: 1rem; }
+dl div { border-top: 3px double var(--ink); padding-top: .9rem; }
+dt { font-weight: 600; font-size: 1.2rem; }
+.connect > .never { grid-column: 1 / -1; font-size: clamp(2rem, 4.2vw, 4rem); line-height: 1.05; margin-top: clamp(3rem, 7vw, 6rem); }
+
+footer { background: var(--gold); padding: clamp(2.5rem, 6vw, 5rem) var(--pad) 2rem; display: grid; gap: 1rem; }
+footer p { max-width: 65ch; }
+footer .big { font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: 1.1; max-width: none; }
+.more { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; border-top: 3px double var(--ink); padding-top: 1rem; margin-top: 1.4rem; }
+.more span { font-weight: 600; }
+.more a { padding: .15rem 0; }
+
+@media (max-width: 56rem) {
+	.note, .ask, .connect { grid-template-columns: minmax(0, 1fr); }
+	.note { padding-top: 1.2rem; gap: 0; }
+	.lace { margin: 0 -12%; }
+	.seal figcaption { margin-top: -1rem; }
+	.connect > *, .chat { grid-column: 1; grid-row: auto; }
+	.chat { margin-bottom: 3rem; }
+}
+@media (max-width: 34rem) { .top nav a:not(:last-child) { display: none; } .answer { border-radius: 1.4rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #front, #back { animation: none; } .button, button { transition: none; } }
