@@ -1,0 +1,56 @@
+{
+	"source": "load_runs table in D1; rows_written as reported by D1",
+	"first_load_rows_written": 28553,
+	"runs": [
+		{
+			"kind": "daily",
+			"nav_date": "2026-12-30",
+			"status": "ok",
+			"rows_seen": 8333,
+			"rows_written": 19812,
+			"funds_total": 8225,
+			"funds_active": 8225,
+			"finished_at": "2026-12-31T02:13:03Z"
+		},
+		{
+			"kind": "daily",
+			"nav_date": "2026-12-29",
+			"status": "ok",
+			"rows_seen": 8886,
+			"rows_written": 4762,
+			"funds_total": 8784,
+			"funds_active": 8784,
+			"finished_at": "2026-12-31T02:13:37Z"
+		},
+		{
+			"kind": "daily",
+			"nav_date": "2026-12-28",
+			"status": "ok",
+			"rows_seen": 8824,
+			"rows_written": 3612,
+			"funds_total": 8784,
+			"funds_active": 8784,
+			"finished_at": "2026-12-31T02:13:39Z"
+		},
+		{
+			"kind": "daily",
+			"nav_date": "2026-12-27",
+			"status": "ok",
+			"rows_seen": 707,
+			"rows_written": 193,
+			"funds_total": 8784,
+			"funds_active": 8784,
+			"finished_at": "2026-12-31T02:13:40Z"
+		},
+		{
+			"kind": "daily",
+			"nav_date": "2026-12-26",
+			"status": "ok",
+			"rows_seen": 600,
+			"rows_written": 174,
+			"funds_total": 8784,
+			"funds_active": 8784,
+			"finished_at": "2026-12-31T02:13:41Z"
+		}
+	]
+}

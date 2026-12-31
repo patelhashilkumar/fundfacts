@@ -35,6 +35,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
+          # Pasted keys can carry a stray space or line break.
+          CLOUDFLARE_API_TOKEN=$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
+          export CLOUDFLARE_API_TOKEN
           npx playwright install --with-deps chromium
           # Empty on the very first deploy, when there is nothing to go back to.
           previous=$(npx cf workers deployments list --worker fundfacts 2>/dev/null \
