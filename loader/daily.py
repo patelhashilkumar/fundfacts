@@ -42,6 +42,7 @@ def run(client, db) -> int:
             if action == "load":
                 kinds = store.resolve_kinds(client, page.rows, known)
                 written = store.upsert_funds(db, page.rows, kinds)
+                written += store.fill_unknown_kinds(db)
                 written += store.insert_history(db, page.rows, page.nav_date)
                 known |= {r.code for r in page.rows}
             store.record_run(db, kind="daily", nav_date=page.nav_date, rows_seen=page.received,

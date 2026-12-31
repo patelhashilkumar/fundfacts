@@ -6,6 +6,7 @@ and D1's limit of 100 parameters does not matter.
 
 import csv
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -38,6 +39,16 @@ FROM json_each(?1) AS j JOIN funds AS f ON f.code = j.value->>0
 WHERE f.option = 'growth'
 ON CONFLICT DO NOTHING
 """
+
+SET_KINDS = """
+UPDATE funds SET plan = j.value->>1, option = j.value->>2
+FROM json_each(?1) AS j WHERE funds.code = j.value->>0
+"""
+
+# "Growth" counts only at the end, as the option. "Example Growth Fund" is just a name.
+GROWTH_OPTION = re.compile(r"\bgrowth(\s+(plan|option))*\W*$", re.IGNORECASE)
+PAYS_OUT = re.compile(r"\b(idcw|dividend|payout|income distribution)\b", re.IGNORECASE)
+PLAN = re.compile(r"\b(direct|regular)\b", re.IGNORECASE)
 
 ADD_ALIAS = """
 UPDATE funds SET aliases = trim(aliases || ' | ' || ?2, ' |')
@@ -82,6 +93,27 @@ def resolve_kinds(client, rows: list[NavRow], known: set[int]) -> dict[int, tupl
         catalogue = mfnav.fetch_catalogue(client)
         return {code: catalogue.get(code, UNKNOWN) for code in new}
     return {code: mfnav.fetch_one(client, code) for code in sorted(new)}
+
+
+def kind_from_name(name: str) -> tuple[str, str]:
+    """Plan and option as the name states them, for funds the source leaves unlabelled."""
+    plan = PLAN.search(name)
+    if PAYS_OUT.search(name):
+        option = "idcw"
+    elif GROWTH_OPTION.search(name) and not re.search(r"\bbonus\b", name, re.IGNORECASE):
+        option = "growth"
+    else:
+        option = "unknown"
+    return plan.group(1).lower() if plan else "unknown", option
+
+
+def fill_unknown_kinds(db) -> int:
+    fixes = []
+    for fund in db.run("SELECT code, name, plan FROM funds WHERE option = 'unknown'").rows:
+        plan, option = kind_from_name(fund["name"])
+        if option != "unknown":
+            fixes.append([fund["code"], plan if fund["plan"] == "unknown" else fund["plan"], option])
+    return sum(db.run(SET_KINDS, [batch]).rows_written for batch in batches(fixes))
 
 
 def add_aliases(db, pairs: list[tuple[int, str]]) -> None:

@@ -104,3 +104,30 @@ def test_alias_file_is_complete():
     assert len(pairs) == len(set(pairs))
     lines = store.ALIASES.read_text(encoding="utf-8").splitlines()[1:]
     assert all(line.rsplit(",", 1)[1].startswith("https://") for line in lines)
+
+
+@pytest.mark.parametrize("name,expected", [
+    ("Motilal Oswal Midcap Fund-Direct Plan-Growth Option", ("direct", "growth")),
+    ("Motilal Oswal Multi Cap Fund-Regular Plan Growth", ("regular", "growth")),
+    ("HDFC NIFTY Bank ETF - GROWTH", ("unknown", "growth")),
+    ("Axis Liquid Fund - Retail Plan - Daily IDCW", ("unknown", "idcw")),
+    ("Example Growth Fund - Direct - Dividend Payout", ("direct", "idcw")),
+    ("Example Growth Fund", ("unknown", "unknown")),  # "Growth" is the fund's name, not its option
+    ("Example Growth Fund - Direct Plan", ("direct", "unknown")),
+    ("Example Fund - Direct - Bonus Growth", ("direct", "unknown")),
+    ("Kotak Gold ETF", ("unknown", "unknown")),
+])
+def test_kind_is_read_from_the_name_only_when_it_is_explicit(name, expected):
+    assert store.kind_from_name(name) == expected
+
+
+def test_unlabelled_funds_are_fixed_before_history_is_stored(db):
+    midcap = row(code=127042, name="Motilal Oswal Midcap Fund-Direct Plan-Growth Option")
+    store.upsert_funds(db, [midcap, row()], GROWTH)
+    store.fill_unknown_kinds(db)
+    store.insert_history(db, [midcap], "2026-12-30")
+    assert db.all("SELECT plan, option FROM funds WHERE code = 127042") == [("direct", "growth")]
+    assert db.all("SELECT code FROM nav_history") == [(127042,)]
+    before = db.written
+    store.fill_unknown_kinds(db)
+    assert db.written == before

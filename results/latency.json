@@ -1,0 +1,36 @@
+{
+	"measured_at": "2026-12-31T02:37:44.601Z",
+	"from": "one laptop in India, including network time",
+	"all": {
+		"calls": 100,
+		"median_ms": 514,
+		"p95_ms": 986
+	},
+	"tools": {
+		"search_funds": {
+			"calls": 20,
+			"median_ms": 504,
+			"p95_ms": 529
+		},
+		"get_nav": {
+			"calls": 20,
+			"median_ms": 505,
+			"p95_ms": 522
+		},
+		"calculate_return": {
+			"calls": 20,
+			"median_ms": 817,
+			"p95_ms": 842
+		},
+		"compare_funds": {
+			"calls": 20,
+			"median_ms": 978,
+			"p95_ms": 997
+		},
+		"get_data_status": {
+			"calls": 20,
+			"median_ms": 501,
+			"p95_ms": 517
+		}
+	}
+}

@@ -31,6 +31,7 @@ export default defineConfig({
 					"typescript/no-unsafe-type-assertion": "off",
 					"typescript/no-unsafe-argument": "off",
 					"no-console": "off",
+					"typescript/no-non-null-assertion": "off",
 					"no-await-in-loop": "off",
 					"no-unsafe-optional-chaining": "off",
 				},

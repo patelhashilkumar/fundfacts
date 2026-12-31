@@ -23,6 +23,7 @@ import {
 } from "./queries.ts";
 import type { NavPoint, ReturnResult } from "./returns.ts";
 import { computeReturn, daysBetween, isRealDate, refuseReason } from "./returns.ts";
+import { buildOnce } from "./schema-cache.ts";
 import {
 	closedNote,
 	INSTRUCTIONS,
@@ -109,6 +110,10 @@ const schemas = {
 		...common,
 	}),
 };
+
+for (const schema of Object.values(schemas)) {
+	buildOnce(schema);
+}
 
 type Context = { reader: Reader; dataDate: string };
 
