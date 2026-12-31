@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Fund comparison</title>
+		<style>
+			:root {
+				color-scheme: light;
+				--surface: var(--color-background-primary, #ffffff);
+				--ink: var(--color-text-primary, #191919);
+				--soft: var(--color-text-secondary, #666666);
+				--line: var(--color-border-tertiary, #e4e4e4);
+				--s1: #257de0;
+				--s2: #f47230;
+				--s3: #00b894;
+				--s4: #f2a600;
+				--s5: #ee7fac;
+			}
+			:root[data-theme="dark"] {
+				color-scheme: dark;
+				--surface: var(--color-background-primary, #191919);
+				--ink: var(--color-text-primary, #efefef);
+				--soft: var(--color-text-secondary, #9c9c9c);
+				--line: var(--color-border-tertiary, #333333);
+				--s1: #338ced;
+				--s2: #e76624;
+				--s3: #00a888;
+				--s4: #d28e05;
+				--s5: #e24d8b;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--surface);
+				color: var(--ink);
+				font: 14px/1.45 var(--font-sans, system-ui, sans-serif);
+			}
+			main {
+				padding: 14px;
+			}
+			h1 {
+				font-size: 15px;
+				font-weight: 600;
+				margin: 0;
+			}
+			.soft {
+				color: var(--soft);
+				font-size: 12px;
+				margin: 2px 0 0;
+			}
+			ul {
+				list-style: none;
+				margin: 10px 0 4px;
+				padding: 0;
+				display: grid;
+				gap: 4px;
+			}
+			li {
+				display: grid;
+				grid-template-columns: 14px minmax(0, 1fr) auto;
+				gap: 8px;
+				align-items: baseline;
+			}
+			li span {
+				overflow-wrap: anywhere;
+			}
+			li b {
+				font-weight: 600;
+				font-variant-numeric: tabular-nums;
+			}
+			.key {
+				width: 14px;
+				height: 3px;
+				border-radius: 2px;
+				align-self: center;
+			}
+			#plot {
+				position: relative;
+			}
+			svg {
+				display: block;
+				width: 100%;
+				outline-offset: 2px;
+				touch-action: pan-y;
+			}
+			svg text {
+				fill: var(--soft);
+				font-size: 11px;
+			}
+			.grid {
+				stroke: var(--line);
+			}
+			.start {
+				stroke: var(--soft);
+				stroke-width: 1.5;
+				stroke-dasharray: 6 4;
+			}
+			.series {
+				fill: none;
+				stroke-width: 2;
+				stroke-linejoin: round;
+				stroke-linecap: round;
+			}
+			.dot {
+				stroke: var(--surface);
+				stroke-width: 2;
+			}
+			#tip {
+				position: absolute;
+				top: 0;
+				pointer-events: none;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				padding: 6px 8px;
+				font-size: 12px;
+				max-width: 220px;
+				box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+			}
+			#tip li {
+				grid-template-columns: 10px minmax(0, 1fr) auto;
+			}
+			#tip ul {
+				margin: 4px 0 0;
+				gap: 2px;
+			}
+			#tip .key {
+				width: 10px;
+			}
+			details {
+				margin-top: 8px;
+				font-size: 12px;
+			}
+			.scroll {
+				overflow-x: auto;
+			}
+			table {
+				border-collapse: collapse;
+				margin-top: 6px;
+				font-variant-numeric: tabular-nums;
+			}
+			th,
+			td {
+				text-align: left;
+				padding: 3px 12px 3px 0;
+				border-bottom: 1px solid var(--line);
+				font-weight: 400;
+				min-width: 6rem;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1 id="title">Waiting for the comparison…</h1>
+			<p class="soft" id="sub"></p>
+			<ul id="legend"></ul>
+			<div id="plot"></div>
+			<details id="data" hidden>
+				<summary>Show as a table</summary>
+				<div class="scroll"><table id="table"></table></div>
+			</details>
+			<p class="soft" id="notes"></p>
+			<p class="soft" id="notice"></p>
+		</main>
+		<script type="module" src="./view.ts"></script>
+	</body>
+</html>

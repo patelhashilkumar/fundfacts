@@ -79,3 +79,14 @@ it("still serves an older client that opens with initialize", async () => {
 	expect(response.status).toBe(200);
 	expect(await response.text()).toContain('"protocolVersion":"2025-06-18"');
 });
+
+it("links compare_funds to a chart the app can open", async () => {
+	const client = await connect();
+	const { tools } = await client.listTools();
+	const tool = tools.find((item) => item.name === "compare_funds");
+	expect(tool?._meta).toMatchObject({ ui: { resourceUri: "ui://fundfacts/compare.html" } });
+	const { contents } = await client.readResource({ uri: "ui://fundfacts/compare.html" });
+	expect(contents[0]).toMatchObject({ mimeType: "text/html;profile=mcp-app" });
+	expect(JSON.stringify(contents[0])).toContain("<!doctype html>");
+	await client.close();
+});

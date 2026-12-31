@@ -1,7 +1,13 @@
 import { env, waitUntil } from "cloudflare:workers";
+import {
+	registerAppResource,
+	registerAppTool,
+	RESOURCE_MIME_TYPE,
+} from "@modelcontextprotocol/ext-apps/server";
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+import chartHtml from "../dist/chart/index.html?raw";
 import { isOverDailyCap, recordUsage } from "./limits.ts";
 import type { Fund } from "./queries.ts";
 import {
@@ -31,6 +37,7 @@ import {
 const HOUR_MS = 3_600_000;
 const NOTE_AFTER_DAYS = 7;
 const MAX_FUNDS = 5;
+const CHART_URI = "ui://fundfacts/compare.html";
 
 // Schemas are built once, not per request: a request gets only 10 ms of CPU.
 const code = z.number().int().positive().describe("Fund code from search_funds, such as 120465");
@@ -332,7 +339,10 @@ export function createServer(): McpServer {
 		{ name: "fundfacts", title: "FundFacts", version: "1.0.0" },
 		{
 			instructions: INSTRUCTIONS,
-			cacheHints: { "tools/list": { ttlMs: HOUR_MS, cacheScope: "public" } },
+			cacheHints: {
+				"tools/list": { ttlMs: HOUR_MS, cacheScope: "public" },
+				"resources/read": { ttlMs: HOUR_MS, cacheScope: "public" },
+			},
 		},
 	);
 	server.registerTool(
@@ -371,7 +381,8 @@ export function createServer(): McpServer {
 		},
 		calculate,
 	);
-	server.registerTool(
+	registerAppTool(
+		server,
 		"compare_funds",
 		{
 			title: "Compare funds",
@@ -380,6 +391,7 @@ export function createServer(): McpServer {
 			inputSchema: schemas.compare,
 			outputSchema: schemas.compareOut,
 			annotations: readOnly,
+			_meta: { ui: { resourceUri: CHART_URI } },
 		},
 		compare,
 	);
@@ -394,6 +406,15 @@ export function createServer(): McpServer {
 			annotations: readOnly,
 		},
 		status,
+	);
+	registerAppResource(
+		server,
+		"Comparison chart",
+		CHART_URI,
+		{ mimeType: RESOURCE_MIME_TYPE },
+		() => ({
+			contents: [{ uri: CHART_URI, mimeType: RESOURCE_MIME_TYPE, text: chartHtml }],
+		}),
 	);
 	return server;
 }

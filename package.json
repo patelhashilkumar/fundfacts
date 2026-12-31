@@ -3,13 +3,16 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "cf dev",
-		"build": "cf build",
+		"dev": "npm run build:chart && cf dev",
+		"build": "npm run build:chart && cf build",
 		"deploy": "cf deploy",
 		"check": "cf workers types && vp check",
 		"format": "vp fmt",
 		"test": "vp test",
-		"typecheck": "cf workers types && vp check --no-fmt --no-lint"
+		"typecheck": "cf workers types && vp check --no-fmt --no-lint",
+		"build:chart": "vp build --config vite.chart.config.ts",
+		"pretest": "npm run build:chart",
+		"test:chart": "playwright test chart"
 	},
 	"dependencies": {
 		"@modelcontextprotocol/client": "2.6.0",
