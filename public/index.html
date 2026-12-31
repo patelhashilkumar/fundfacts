@@ -5,42 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FundFacts: Indian mutual fund facts for AI assistants</title>
 <meta name="description" content="A free MCP server for Indian mutual fund NAVs and returns. Facts only, not investment advice.">
-<meta name="theme-color" content="#cdbcf5">
+<meta name="theme-color" content="#141b45">
 <meta property="og:title" content="FundFacts">
 <meta property="og:description" content="Indian mutual fund facts, inside your AI assistant. Free, no login.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#ask">Skip to the fund lookup</a>
 <header class="top">
-	<a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">FundFacts</a>
-	<nav aria-label="Page">
-		<a href="#ask">Look up a fund</a>
-		<a href="#connect">Connect</a>
-		<a href="https://github.com/patelhashilkumar/fundfacts">GitHub</a>
-	</nav>
+	<a href="#ask">Look up a fund</a>
+	<a href="#connect">Connect</a>
+	<a href="https://github.com/patelhashilkumar/fundfacts">GitHub</a>
 </header>
 <main>
-	<section class="note" aria-labelledby="title">
-		<div class="words">
-			<h1 id="title">Indian mutual fund facts, inside your AI assistant</h1>
-			<p class="lead">A free MCP server with daily fund prices (NAVs), past returns and side-by-side comparisons. No login, no key.</p>
-			<div class="go"><a class="button" href="#connect">Connect your assistant</a><a class="button quiet" href="#ask">Look up a fund</a></div>
-			<p id="status" role="status">Checking the latest data…</p>
-		</div>
-		<figure class="seal">
-			<div class="lace"><canvas id="back" aria-hidden="true"></canvas><canvas id="front" aria-hidden="true"></canvas>
-				<div class="coin" aria-live="polite"><span id="coin-nav">₹</span><small id="coin-day"></small></div>
+	<section class="climb" id="climb" aria-labelledby="title">
+		<div class="view">
+			<canvas id="far" aria-hidden="true"></canvas>
+			<p class="word" aria-hidden="true">FundFacts</p>
+			<canvas id="near" aria-hidden="true"></canvas>
+			<svg id="trail" aria-hidden="true"><path class="glow"/><path class="line"/><g><circle r="12"/><circle r="4.5"/></g></svg>
+			<div class="flag" id="flag" aria-hidden="true"><b></b><span></span><span></span></div>
+			<div class="words">
+				<h1 id="title">Indian mutual fund facts, inside your AI assistant</h1>
+				<p class="lead">A free MCP server with daily fund prices (NAVs), past returns and side-by-side comparisons. No login, no key.</p>
+				<div class="go"><a class="button" href="#connect">Connect your assistant</a><p id="status" role="status">Checking the latest data…</p></div>
 			</div>
-			<figcaption>
-				<label for="fund">Drawn from the real prices of</label>
-				<select id="fund"></select>
-				<span>Each petal runs through five years of month-end prices, out and back.</span>
-			</figcaption>
-		</figure>
+			<div class="map">
+				<p>These ridges are real: five years of month-end prices, one fund for each. A narrow screen shows part of them.</p>
+				<p id="traced" class="unseen" aria-live="polite"></p>
+				<div id="ridges" role="group" aria-label="Trace a fund"></div>
+			</div>
+		</div>
 	</section>
 
 	<section class="ask" id="ask" aria-labelledby="ask-title">
