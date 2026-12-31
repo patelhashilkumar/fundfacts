@@ -11,7 +11,7 @@ export default defineConfig({
 			logs: { enabled: true },
 		},
 		env: {
-			DB: bindings.d1({ name: "fundfacts" }),
+			DB: bindings.d1({ id: "a715f70b-4db3-4dc8-bcb4-b77ed76cd361", name: "fundfacts" }),
 		},
 	},
 });

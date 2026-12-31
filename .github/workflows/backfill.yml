@@ -18,4 +18,4 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           D1_LOADER_TOKEN: ${{ secrets.D1_LOADER_TOKEN }}
-          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+          D1_DATABASE_ID: a715f70b-4db3-4dc8-bcb4-b77ed76cd361
