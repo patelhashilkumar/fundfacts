@@ -68,3 +68,29 @@ def test_errors_never_contain_the_token():
     with pytest.raises(D1Error, match="no such table") as error:
         ready(lambda r: bad).run("SELECT 1")
     assert "secret-token" not in str(error.value)
+
+
+def settings(monkeypatch, token):
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acc\n")
+    monkeypatch.setenv("D1_DATABASE_ID", " db ")
+    monkeypatch.setenv("D1_LOADER_TOKEN", token)
+
+
+def test_stray_spaces_and_line_breaks_around_settings_are_ignored(monkeypatch):
+    seen = []
+
+    def handler(request):
+        seen.append((request.url.path, request.headers["authorization"]))
+        return httpx.Response(200, json={"success": True, "result": {"name": "fundfacts"}})
+
+    settings(monkeypatch, "  good-token_1\r\n")
+    D1.from_env(10, transport=httpx.MockTransport(handler))
+    assert seen == [("/client/v4/accounts/acc/d1/database/db", "Bearer good-token_1")]
+
+
+def test_a_value_that_is_not_a_token_is_explained_without_showing_it(monkeypatch):
+    settings(monkeypatch, "curl https://example.com \\\n -H secret")
+    with pytest.raises(SystemExit) as error:
+        D1.from_env(10)
+    assert "D1_LOADER_TOKEN" in str(error.value)
+    assert "curl" not in str(error.value)

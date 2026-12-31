@@ -2,7 +2,9 @@ name: Month-end backfill
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * *" # remove once it prints "Backfill complete."
+    # Only 1 to 15 January: the first load already used much of 31 December's free writes.
+    # It needs about 5 runs, and each run continues where the last one stopped.
+    - cron: "17 6 1-15 1 *"
 permissions:
   contents: read
 concurrency:

@@ -2,6 +2,7 @@
 so nothing is sent until the database's name has been checked."""
 
 import os
+import re
 from dataclasses import dataclass, field
 
 import httpx
@@ -35,12 +36,15 @@ class D1:
         self.max_writes, self.written, self.read = max_writes, 0, 0
 
     @classmethod
-    def from_env(cls, max_writes: int) -> "D1":
+    def from_env(cls, max_writes: int, transport: httpx.BaseTransport | None = None) -> "D1":
         names = ("CLOUDFLARE_ACCOUNT_ID", "D1_DATABASE_ID", "D1_LOADER_TOKEN")
-        missing = [name for name in names if not os.environ.get(name)]
+        values = {name: os.environ.get(name, "").strip() for name in names}
+        missing = [name for name in names if not values[name]]
         if missing:
             raise SystemExit(f"Missing settings: {', '.join(missing)}. See .env.example.")
-        db = cls(*(os.environ[name] for name in names), max_writes=max_writes)
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", values["D1_LOADER_TOKEN"]):
+            raise SystemExit("D1_LOADER_TOKEN is not a Cloudflare API token. Paste only the token itself.")
+        db = cls(*values.values(), max_writes=max_writes, transport=transport)
         db.verify_name()
         return db
 
