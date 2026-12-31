@@ -1,0 +1,14 @@
+node_modules/
+.cloudflare/
+.superpowers/
+dist/
+.env*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+eval/cache/
+test-results/
+playwright-report/
+*.log
