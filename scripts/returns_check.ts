@@ -1,6 +1,6 @@
 /**
- * Writes 20 returns to results/returns-check.csv, for checking by hand in a spreadsheet.
- * Column K is empty for your own yearly return: =((E2/D2)^(365/F2)-1)*100
+ * Writes 20 returns to results/returns-check.csv.
+ * The last three columns are filled by scripts/check_returns.py, which works the returns out again.
  */
 import { writeFileSync } from "node:fs";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
@@ -18,7 +18,7 @@ const client = new Client(
 );
 await client.connect(new StreamableHTTPClientTransport(new URL(url)));
 const rows = [
-	"code,used_from,used_to,start_nav,end_nav,days,change_percent,cagr_percent,your_days,your_change,your_cagr",
+	"code,used_from,used_to,start_nav,end_nav,days,change_percent,cagr_percent,check_days,check_change,check_cagr",
 ];
 for (const code of codes) {
 	for (const [from, to] of periods) {

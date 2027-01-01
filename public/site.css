@@ -85,11 +85,11 @@ h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); } .intro p { color: var(--soft); fon
 .gauge { height: .55rem; margin-top: auto; border-radius: 1rem; background: var(--raised); translate: 0 -.2rem; } .gauge i { display: block; width: 51.7%; height: 100%; border-radius: inherit; background: var(--c0); } .quick p:not(.figure) { margin-bottom: 1.6rem; }
 .free { background: linear-gradient(160deg, #16533c, #0e1a16 75%); }
 @media (prefers-reduced-motion: no-preference) {
-	.card:not(.seen) .before, .card:not(.seen) .after { stroke-dashoffset: 1; } .split .before, .split .after { stroke-dasharray: 1; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1); } .split .after { transition-delay: 1s; }
-	.split .drop, .stamp, .split text, .split circle { transition: opacity .35s .8s, scale .5s .9s cubic-bezier(.3, 1.5, .5, 1); } .card:not(.seen) :is(.drop, .stamp, text, circle) { opacity: 0; } .card:not(.seen) .stamp { scale: .8; } .split .stamp { transition-delay: 1.7s; }
-	.swap b { transition: opacity .5s .5s, translate .6s .5s cubic-bezier(.22, 1, .36, 1); } .card:not(.seen) .swap b { opacity: 0; translate: 0 -1.2rem; }
-	.gauge i { transform-origin: 0; transition: transform 1s .2s cubic-bezier(.22, 1, .36, 1); } .card:not(.seen) .gauge i { transform: scaleX(0); }
-	.dots i { transition: scale .4s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(sibling-index() * 35ms); } .card:not(.seen) .dots i { scale: 0; }
+	.card.waiting .before, .card.waiting .after { stroke-dashoffset: 1; } .split .before, .split .after { stroke-dasharray: 1; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1); } .split .after { transition-delay: 1s; }
+	.split .drop, .stamp, .split text, .split circle { transition: opacity .35s .8s, scale .5s .9s cubic-bezier(.3, 1.5, .5, 1); } .card.waiting :is(.drop, .stamp, text, circle) { opacity: 0; } .card.waiting .stamp { scale: .8; } .split .stamp { transition-delay: 1.7s; }
+	.swap b { transition: opacity .5s .5s, translate .6s .5s cubic-bezier(.22, 1, .36, 1); } .card.waiting .swap b { opacity: 0; translate: 0 -1.2rem; }
+	.gauge i { transform-origin: 0; transition: transform 1s .2s cubic-bezier(.22, 1, .36, 1); } .card.waiting .gauge i { transform: scaleX(0); }
+	.dots i { transition: scale .4s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(sibling-index() * 35ms); } .card.waiting .dots i { scale: 0; }
 }
 
 /* lookup */

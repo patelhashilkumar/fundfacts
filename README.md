@@ -57,15 +57,16 @@ The rewrite told models to go straight on when the user had already named a plan
 | --- | --- |
 | Time for one call, median and 95th percentile | 505 ms and 977 ms, from a laptop in India, network included |
 | CPU per request once warm, 95th percentile | 6.0 ms of the 10 ms the free plan allows |
-| Returns that match a separate calculation | 20 of 20 ([file](results/returns-check.csv)) |
+| Returns that match a separate calculation from the same prices | 20 of 20 ([file](results/returns-check.csv), [script](scripts/check_returns.py)) |
 
 Every number comes from a file in [`results/`](results). `npm run results` repeats them, with [Ollama](https://ollama.com) running and `npm run setup` open in another window.
 
 ## What fails
 
 1. **Small models ask when they should act.** Asked for the NAV of "Parag Parikh Flexi Cap Fund, direct plan, growth", Qwen3 4B found the right fund and then asked which plan the user meant.
-2. **Dates between month-ends move.** Older history is month-end only, so a return from 20 March 2024 starts from 29 February 2024. The answer always says which dates were used.
-3. **Funds that split their units have no return across the split.** UTI Liquid Fund went from ₹4,589 to ₹459 overnight in June 2026. FundFacts refuses such a period instead of showing a false 86% loss. A split of less than about 1.7 to 1 would not be noticed.
+2. **Older prices are still being loaded, until mid-January 2027.** The first load is spread over several days to stay inside the free limit. Until it is done, questions about past years are refused. The charts on the page use prices saved with it.
+3. **Dates between month-ends move.** Older history is month-end only, so a return from 20 March 2024 starts from 29 February 2024. The answer always says which dates were used.
+4. **Funds that split their units have no return across the split.** UTI Liquid Fund went from ₹4,589 to ₹459 overnight in June 2026. FundFacts refuses such a period instead of showing a false 86% loss. A split of less than about 1.7 to 1 would not be noticed.
 
 ETFs also get no return, because the source does not say whether they pay money out.
 

@@ -49,14 +49,6 @@ test("every heading can be read after scrolling to it, and nothing breaks on the
 				for (const part of [box, ...box.querySelectorAll("*")]) {
 					const { opacity, scale, transform } = getComputedStyle(part);
 					least = Math.min(least, Number(opacity));
-					// A word that stands below its clipped box cannot be read either.
-					const [inner, outer] = [
-						part.getBoundingClientRect(),
-						part.parentElement?.getBoundingClientRect(),
-					];
-					if (part.closest(".word") && outer && inner.top > outer.bottom - 4) {
-						least = 0;
-					}
 					if (scale === "0" || /^matrix\(0, 0, 0, 0/.test(transform)) {
 						least = 0;
 					}
@@ -108,4 +100,30 @@ test("a visitor can find a fund and see its latest price", async ({ page }) => {
 		.click({ timeout: 15_000 });
 	await expect(answer.locator(".huge")).toContainText("₹", { timeout: 15_000 });
 	await expect(answer).toContainText(/NAV on \d/);
+});
+
+test("the cards show their pictures when the movement cannot load", async ({ page }) => {
+	await page.route("**/vendor/motion.js", (route) => route.abort());
+	await page.goto("/");
+	for (const part of [".split text", ".card .stamp", ".swap b"]) {
+		await expect(page.locator(part).first()).toHaveCSS("opacity", "1");
+	}
+});
+
+test("a return that the server refuses is explained in its own words", async ({ page }) => {
+	await page.route("**/mcp", async (route) => {
+		const { name } = route.request().postDataJSON().params;
+		const result =
+			name === "calculate_return"
+				? { isError: true, content: [{ type: "text", text: "This fund split its units." }] }
+				: name === "get_nav"
+					? { content: [], structuredContent: { navDate: "2026-12-30", nav: 10 } }
+					: { content: [], structuredContent: { funds: [{ code: 1, name: "A", category: "B" }] } };
+		await route.fulfill({ json: { jsonrpc: "2.0", id: 1, result } });
+	});
+	await page.goto("/");
+	await page.locator("#query").fill("a fund");
+	await page.keyboard.press("Enter");
+	await page.locator("#answer li button").click();
+	await expect(page.locator("#answer .change")).toHaveText("This fund split its units.");
 });

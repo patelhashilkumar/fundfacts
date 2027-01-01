@@ -67,7 +67,7 @@
 			<article class="card exact">
 				<p class="figure">20 of 20</p>
 				<h3>Returns checked twice</h3>
-				<p>Each matched a separate calculation.</p>
+				<p>Each matched a second calculation from the same prices.</p>
 				<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 			</article>
 			<article class="card quick">
@@ -92,7 +92,7 @@
 		<div class="palette" data-rise>
 			<form id="search"><label for="query">Fund name</label><input id="query" name="query" maxlength="80" autocomplete="off" placeholder="Try a fund house and one more word" value="Parag Parikh Flexi"><button>Search</button></form>
 			<p class="tries">Try <button type="button">Axis Bluechip</button> <button type="button">SBI Small Cap</button> <button type="button">UTI Nifty 50</button></p>
-			<div class="answer" id="answer" aria-live="polite"><p class="empty">Search for a fund, or start with one of these.</p></div>
+			<div class="answer" id="answer" tabindex="-1" aria-live="polite"><p class="empty">Search for a fund, or start with one of these.</p></div>
 		</div>
 	</section>
 
@@ -104,7 +104,7 @@
 		<ol class="steps" data-rise="children">
 			<li><h3>Copy the address</h3><div class="copy"><code id="address">https://fundfacts.your-people.workers.dev/mcp</code><button type="button" data-copy="address">Copy</button></div></li>
 			<li><h3>Add it as a custom connector</h3><p>In your assistant’s settings, look for connectors or MCP servers, and paste it. In Claude Code, run this instead:</p><div class="copy"><code id="command">claude mcp add --transport http fundfacts https://fundfacts.your-people.workers.dev/mcp</code><button type="button" data-copy="command">Copy</button></div></li>
-			<li><h3>Ask about a fund</h3><p>Your assistant picks the right tool by itself. Try one of these:</p><ul class="asks"><li>What is the NAV of SBI Small Cap, direct growth?</li><li>Compare it with Nippon India Small Cap since 2022.</li></ul></li>
+			<li><h3>Ask about a fund</h3><p>Your assistant picks the right tool by itself. Try one of these:</p><ul class="asks"><li>What is the NAV of SBI Small Cap, direct growth?</li><li>Compare it with Nippon India Small Cap since 2022.</li></ul><p id="loading" hidden>Older prices are still being loaded, until mid-January 2027. Until then, questions about past years may be refused.</p></li>
 		</ol>
 		<dl class="tools" data-rise="children">
 			<div><dt><code>search_funds</code></dt><dd>Funds that match a name, old names included</dd></div>
