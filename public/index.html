@@ -5,76 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FundFacts: Indian mutual fund facts for AI assistants</title>
 <meta name="description" content="A free MCP server for Indian mutual fund NAVs and returns. Facts only, not investment advice.">
-<meta name="theme-color" content="#141b45">
+<meta name="theme-color" content="#07100d">
 <meta property="og:title" content="FundFacts">
 <meta property="og:description" content="Indian mutual fund facts, inside your AI assistant. Free, no login.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/playfair-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#ask">Skip to the fund lookup</a>
 <header class="top">
-	<a href="#ask">Look up a fund</a>
-	<a href="#connect">Connect</a>
-	<a href="https://github.com/patelhashilkumar/fundfacts">GitHub</a>
+	<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">FundFacts</a>
+	<nav aria-label="Page">
+		<a href="#checks">Why trust it</a>
+		<a href="#ask">Look up a fund</a>
+		<a href="https://github.com/patelhashilkumar/fundfacts">GitHub</a>
+	</nav>
+	<a class="button small" href="#connect">Connect</a>
 </header>
 <main>
-	<section class="climb" id="climb" aria-labelledby="title">
-		<div class="view">
-			<canvas id="far" aria-hidden="true"></canvas>
-			<p class="sky-word" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">u</span><span style="--i:2">n</span><span style="--i:3">d</span><span style="--i:4">F</span><span style="--i:5">a</span><span style="--i:6">c</span><span style="--i:7">t</span><span style="--i:8">s</span></p>
-			<canvas id="near" aria-hidden="true"></canvas>
-			<canvas id="snow" aria-hidden="true"></canvas>
-			<svg id="trail" aria-hidden="true"><path class="glow"/><path class="line"/><g><circle r="12"/><circle r="4.5"/></g></svg>
-			<div class="flag" id="flag" aria-hidden="true"><b></b><span></span><span></span></div>
-			<div class="words">
-				<h1 id="title">Indian mutual fund facts, inside your AI assistant</h1>
-				<p class="lead">A free MCP server with daily fund prices (NAVs), past returns and side-by-side comparisons. No login, no key.</p>
-				<div class="go"><a class="button" href="#connect">Connect your assistant</a><p id="status" role="status">Checking the latest data…</p></div>
+	<section class="hero" aria-labelledby="title">
+		<p id="status" role="status">Checking the latest data…</p>
+		<h1 id="title">Indian mutual fund facts, inside your AI assistant</h1>
+		<p class="lead">Ask in plain words. Get the real price, the real return, and the date each number belongs to. Free, with no login and no key.</p>
+		<div class="go"><a class="button" href="#connect">Connect your assistant</a><a class="button ghost" href="#ask">Look up a fund</a></div>
+		<div class="frame">
+			<div class="window" role="region" aria-label="Example conversation">
+				<div id="questions" role="group" aria-label="Example questions"></div>
+				<div id="chat" aria-live="polite"></div>
+				<p class="note">Example answers, with real prices. Point at a chart to read any month.</p>
 			</div>
-			<div class="map">
-				<p>These ridges are real: five years of month-end prices, one fund for each. A narrow screen shows part of them.</p>
-				<p id="traced" class="unseen" aria-live="polite"></p>
-				<div id="ridges" role="group" aria-label="Trace a fund"></div>
-			</div>
+		</div>
+	</section>
+
+	<section class="checks" id="checks" aria-labelledby="checks-title">
+		<div class="intro" data-rise="children">
+			<h2 id="checks-title">A wrong number is worse than no number</h2>
+			<p>An AI model does not know today’s fund prices. FundFacts looks them up, checks them, and says no when an answer would mislead.</p>
+		</div>
+		<div class="cards" data-rise="children">
+			<article class="card split">
+				<h3>It refuses a false return</h3>
+				<p>UTI Liquid Fund split its units in June 2026, and its price fell overnight. That is not a 90% loss, so FundFacts gives no return across that day.</p>
+				<svg viewBox="0 -10 560 262" role="img" aria-label="A price line that drops from 4,589 rupees to 459 rupees in one day">
+					<path class="before" pathLength="1" d="M6 50C90 44 170 36 250 28"/><path class="drop" d="M250 28V204"/><path class="after" pathLength="1" d="M250 204C340 200 450 194 554 188"/>
+					<circle cx="250" cy="28" r="5"/><circle cx="250" cy="204" r="5"/><text x="236" y="12" text-anchor="end">₹4,589</text><text x="266" y="234">₹459</text>
+				</svg>
+				<p class="stamp">No return across a unit split</p>
+			</article>
+			<article class="card names">
+				<h3>Old names still work</h3>
+				<p>Funds get renamed. Ask for the name you remember.</p>
+				<div class="swap"><span>Axis Bluechip</span><b>Axis Large Cap Fund</b></div>
+			</article>
+			<article class="card dated">
+				<h3>Every price has its date</h3>
+				<p>A fund’s price can be a day or a week old. You always see which.</p>
+				<div class="leaf"><span>December 2026</span><b>30</b><i>₹74.48</i></div>
+			</article>
+			<article class="card exact">
+				<p class="figure">20 of 20</p>
+				<h3>Returns checked twice</h3>
+				<p>Each matched a separate calculation.</p>
+				<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+			</article>
+			<article class="card quick">
+				<p class="figure">505 ms</p>
+				<h3>A quick answer</h3>
+				<p>Half of all calls are faster, measured from a laptop in India. 19 in 20 take under 977 ms.</p>
+				<div class="gauge" aria-hidden="true"><i></i></div>
+			</article>
+			<article class="card free">
+				<p class="figure">₹0</p>
+				<h3>Nothing to sign up for</h3>
+				<p>No login, no key and no card. The code is open.</p>
+			</article>
 		</div>
 	</section>
 
 	<section class="ask" id="ask" aria-labelledby="ask-title">
-		<div class="ask-in">
+		<div class="intro" data-rise="children">
 			<h2 id="ask-title">Look up any fund</h2>
 			<p>This box calls the same server your assistant would, with the same tools.</p>
-			<form id="search"><label for="query">Fund name</label><div><input id="query" name="query" maxlength="80" autocomplete="off" value="Parag Parikh Flexi"><button>Search</button></div></form>
-			<p class="tries">Try <button type="button">Axis Bluechip</button> <button type="button">SBI Small Cap</button> <button type="button">UTI Nifty 50</button></p>
 		</div>
-		<div class="answer" id="answer" aria-live="polite"><p class="empty">Search for a fund, then pick one to see its latest price. Five-year returns appear once the older prices are loaded.</p></div>
+		<div class="palette" data-rise>
+			<form id="search"><label for="query">Fund name</label><input id="query" name="query" maxlength="80" autocomplete="off" placeholder="Try a fund house and one more word" value="Parag Parikh Flexi"><button>Search</button></form>
+			<p class="tries">Try <button type="button">Axis Bluechip</button> <button type="button">SBI Small Cap</button> <button type="button">UTI Nifty 50</button></p>
+			<div class="answer" id="answer" aria-live="polite"><p class="empty">Search for a fund, or start with one of these.</p></div>
+		</div>
 	</section>
 
 	<section class="connect" id="connect" aria-labelledby="connect-title">
-		<h2 id="connect-title">Add it to your assistant</h2>
-		<p>In an assistant that supports remote MCP servers, add a custom connector with this address.</p>
-		<div class="address"><code id="address">https://fundfacts.your-people.workers.dev/mcp</code><button type="button" id="copy">Copy</button></div>
-		<div class="chat" aria-label="Example conversation">
-			<p class="me">What is the NAV of Axis Large Cap Fund, Direct Plan, Growth?</p>
-			<p class="bot">₹74.48, for 30 December 2026. Past returns do not predict future returns.</p>
+		<div class="intro" data-rise="children">
+			<h2 id="connect-title">Connect it in three steps</h2>
+			<p>It works in any assistant that supports remote MCP servers.</p>
 		</div>
-		<h3>What it can do</h3>
-		<dl>
-			<div><dt>Find a fund</dt><dd>Matches names, including old ones such as “Axis Bluechip”.</dd></div>
-			<div><dt>Give the latest price</dt><dd>Always with the date it belongs to.</dd></div>
-			<div><dt>Work out a past return</dt><dd>Between two dates, and per year for a year or more. It refuses dates that cross a unit split, because the answer would be false.</dd></div>
-			<div><dt>Compare two to five funds</dt><dd>Over the same dates, with a chart in apps that support MCP Apps.</dd></div>
+		<ol class="steps" data-rise="children">
+			<li><h3>Copy the address</h3><div class="copy"><code id="address">https://fundfacts.your-people.workers.dev/mcp</code><button type="button" data-copy="address">Copy</button></div></li>
+			<li><h3>Add it as a custom connector</h3><p>In your assistant’s settings, look for connectors or MCP servers, and paste it. In Claude Code, run this instead:</p><div class="copy"><code id="command">claude mcp add --transport http fundfacts https://fundfacts.your-people.workers.dev/mcp</code><button type="button" data-copy="command">Copy</button></div></li>
+			<li><h3>Ask about a fund</h3><p>Your assistant picks the right tool by itself. Try one of these:</p><ul class="asks"><li>What is the NAV of SBI Small Cap, direct growth?</li><li>Compare it with Nippon India Small Cap since 2022.</li></ul></li>
+		</ol>
+		<dl class="tools" data-rise="children">
+			<div><dt><code>search_funds</code></dt><dd>Funds that match a name, old names included</dd></div>
+			<div><dt><code>get_nav</code></dt><dd>The latest price, with its date</dd></div>
+			<div><dt><code>calculate_return</code></dt><dd>The change between two dates, and per year for a year or more</dd></div>
+			<div><dt><code>compare_funds</code></dt><dd>Two to five funds over the same dates, with a chart in apps that can show one</dd></div>
+			<div><dt><code>get_data_status</code></dt><dd>How fresh the data is</dd></div>
 		</dl>
-		<p class="never">It will not tell you which fund to buy.</p>
+	</section>
+
+	<section class="end" aria-labelledby="end-title">
+		<h2 id="end-title" data-rise>It will not tell you which fund to buy</h2>
+		<p data-rise>Facts only, not investment advice.</p>
+		<a class="button" href="#connect" data-rise>Get the address</a>
 	</section>
 </main>
 <footer>
-	<p class="big">Facts only, not investment advice.</p>
 	<p><a href="https://mfnav.in">NAV data via mfnav.in</a>. NAVs are published by the Association of Mutual Funds in India. FundFacts is not affiliated with either. Past returns do not predict future returns.</p>
 	<p><a href="https://github.com/patelhashilkumar/fundfacts">Source code and results on GitHub</a></p>
-	<nav class="more" aria-label="More projects">
+	<nav aria-label="More projects">
 		<span>More projects</span>
 		<a href="https://modelgate.your-people.workers.dev">ModelGate</a>
 		<a href="https://ordertuner.your-people.workers.dev">OrderTuner</a>

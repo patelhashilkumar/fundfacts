@@ -1,8 +1,14 @@
 import { make, rupees } from "./text.js";
 
-// The page works without its movement, so a failure there must not stop anything.
+// The page works without its movement and its charts, so a failure there must not stop anything.
 let moves = {};
+let demo = {};
+let turn = 0; // counts the questions, so that a late answer to an old one is dropped
 import("./motion.js").then((loaded) => (moves = loaded), (error) => console.warn("No movement here", error));
+import("./demo.js").then((loaded) => {
+	demo = loaded;
+	if (turn === 0) $("answer").append(demo.starters((fund) => void open(fund, fund.name)));
+}, (error) => console.warn("No example here", error));
 
 const $ = (id) => document.getElementById(id);
 const longDay = (text) => new Date(`${text}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -33,7 +39,6 @@ async function call(name, args) {
 	return body.result;
 }
 
-let turn = 0;
 function wait() {
 	turn += 1;
 	$("answer").replaceChildren(make("p", "Asking the server…", "empty"));
@@ -72,24 +77,26 @@ async function open(fund, query) {
 	const mine = wait();
 	try {
 		const nav = await call("get_nav", { code: fund.code });
-		const { navDate, nav: price } = nav.structuredContent ?? {};
+		const { navDate, nav: price, name = fund.name, category = fund.category } = nav.structuredContent ?? {};
 		if (!navDate) throw new Error(nav.content[0].text);
 		const from = `${Number(navDate.slice(0, 4)) - 5}${navDate.slice(4)}`;
 		const past = await call("calculate_return", { code: fund.code, from, to: navDate }).catch(() => null);
 		if (mine !== turn) return;
-		const back = make("button", "Back to the results", "back");
+		const back = make("button", "All results", "back");
 		back.type = "button";
 		back.addEventListener("click", () => void search(query));
-		const cost = make("p", rupees(price), "price");
-		$("answer").replaceChildren(
-			back,
-			make("h3", fund.name),
-			cost,
-			make("p", `NAV on ${longDay(navDate)}`),
-			make("p", past && !past.isError ? past.content[0].text.split("\n")[0] : "The five-year return is not ready for this fund. Older prices are still being loaded.", "change"),
-			make("p", "Past returns do not predict future returns.", "fine"),
-		);
-		moves.reveal?.(cost);
+		const facts = make("div", undefined, "facts");
+		facts.append(make("h3", name), make("p", category, "kind"), make("p", rupees(price), "huge"), make("p", `NAV on ${longDay(navDate)}`), make("p", past && !past.isError ? past.content[0].text.split("\n")[0] : "The five-year return is not ready for this fund yet. Older prices are still being loaded.", "change"), make("p", "Past returns do not predict future returns.", "fine"));
+		const saved = demo.savedPrices?.(fund.code);
+		const shown = [back, facts];
+		if (saved) {
+			const { chart } = await import("./chart.js");
+			const picture = make("div", undefined, "past");
+			picture.append(make("p", "Month-end prices, January 2022 to December 2026"), chart([saved], { height: 300 }));
+			shown.push(picture);
+		}
+		$("answer").replaceChildren(...shown);
+		moves.arrive?.(facts);
 	} catch (error) {
 		if (mine === turn) failed(error);
 	}
@@ -106,14 +113,12 @@ for (const button of document.querySelectorAll(".tries button")) {
 	});
 }
 
-$("copy").addEventListener("click", async () => {
-	const done = await navigator.clipboard.writeText($("address").textContent).then(() => true, () => false);
-	if (!done) getSelection().selectAllChildren($("address"));
-	$("copy").textContent = done ? "Copied" : "Selected";
-	setTimeout(() => ($("copy").textContent = "Copy"), 2000);
-});
-
-import("./scene.js").catch((error) => {
-	console.warn("No mountains here", error);
-	$("climb").classList.add("bare");
-}); // the rest of the page works without them
+for (const button of document.querySelectorAll("[data-copy]")) {
+	button.addEventListener("click", async () => {
+		const from = $(button.dataset.copy);
+		const done = await navigator.clipboard.writeText(from.textContent).then(() => true, () => false);
+		if (!done) getSelection().selectAllChildren(from);
+		button.textContent = done ? "Copied" : "Selected";
+		setTimeout(() => (button.textContent = "Copy"), 2000);
+	});
+}

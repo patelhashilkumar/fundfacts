@@ -85,3 +85,27 @@ test("the page still works when its movement cannot load", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByRole("status")).toContainText(/Latest NAV date|free data limit/);
 });
+
+test("the example window answers with charts that can be read", async ({ page }) => {
+	await page.goto("/");
+	const chat = page.locator("#chat");
+	await expect(chat.locator("path.line")).toHaveCount(3);
+	await expect(chat).toContainText("+121.3%");
+	await chat.getByRole("img").focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(chat.locator(".tip")).toContainText("December 2026");
+	await page.getByRole("button", { name: "Which one should I buy?" }).click();
+	await expect(chat).toContainText("never advice");
+});
+
+test("a visitor can find a fund and see its latest price", async ({ page }) => {
+	await page.goto("/");
+	await page.getByRole("button", { name: "Search" }).click();
+	const answer = page.locator("#answer");
+	await answer
+		.getByRole("button", { name: /Direct Plan - Growth/ })
+		.first()
+		.click({ timeout: 15_000 });
+	await expect(answer.locator(".huge")).toContainText("₹", { timeout: 15_000 });
+	await expect(answer).toContainText(/NAV on \d/);
+});
